@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import { profile } from '@/content/portfolio';
+import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
 import { setupPageMotion } from '@/lib/motion';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
 import { Hero } from './hero';
+import { Stack } from './stack';
 
 /**
  * The one-page portfolio. Owns everything that crosses sections: page motion
@@ -32,6 +34,7 @@ export function Portfolio() {
       <div className='relative mx-auto max-w-[808px] px-5'>
         <main id='main'>
           <Hero />
+          {hasSection('skills') && <Stack />}
         </main>
 
         <SpectrumBar className='mt-24' />
