@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { profile } from '@/content/portfolio';
 import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
 import { setupPageMotion } from '@/lib/motion';
+import { copyText } from '@/lib/utils';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
+import { Contact } from './contact';
 import { Experience } from './experience';
 import { Hero } from './hero';
 import { NowSection } from './now';
@@ -15,13 +17,27 @@ import { Stack } from './stack';
 import { Work } from './work';
 
 /**
- * The one-page portfolio. Owns everything that crosses sections: page motion
- * now, and the overlays (command menu, résumé, gallery) as they arrive.
+ * The one-page portfolio. Owns everything that crosses sections: page motion,
+ * the copied-email state, and the overlays as they arrive.
  */
 export function Portfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef(0);
 
   useEffect(() => (rootRef.current ? setupPageMotion(rootRef.current, site.scrollReveal) : undefined), []);
+
+  useEffect(() => {
+    const t = copyTimer;
+    return () => clearTimeout(t.current);
+  }, []);
+
+  const copyEmail = useCallback(async () => {
+    await copyText(profile.email);
+    setCopied(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
+  }, []);
 
   return (
     <div
@@ -43,6 +59,10 @@ export function Portfolio() {
           {hasSection('work') && <Work />}
           {hasSection('opensource') && <OpenSource />}
           {hasSection('experience') && <Experience />}
+          <Contact
+            copied={copied}
+            onCopy={copyEmail}
+          />
         </main>
 
         <SpectrumBar className='mt-24' />
