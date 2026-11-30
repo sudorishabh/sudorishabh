@@ -171,7 +171,7 @@ export const DOCS: DocDef[] = [
         newItem: () => ({ id: '', title: '', year: String(YEAR), kind: '', description: '', tech: [], domain: '', tone: 1, layout: 'editor', shots: [] }),
         fields: [
           { key: 'title', label: 'Title', type: 'text', required: true, half: true },
-          { key: 'id', label: 'ID', type: 'text', required: true, half: true, pattern: SLUG, unique: true, hint: 'Short slug, e.g. “my-app”.' },
+          { key: 'id', label: 'ID', type: 'text', required: true, half: true, pattern: SLUG, unique: true, slugFrom: 'title', hint: 'Short slug, e.g. “my-app”.' },
           { key: 'kind', label: 'Kind', type: 'text', required: true, half: true, placeholder: 'Side project' },
           { key: 'year', label: 'Year', type: 'text', required: true, half: true },
           { key: 'description', label: 'Description', type: 'textarea', required: true },
@@ -303,7 +303,7 @@ export const DOCS: DocDef[] = [
           newItem: () => ({ slug: '', title: '', date: today(), read: 3, tag: '', excerpt: '', body: [['p', '']] }),
           fields: [
             { key: 'title', label: 'Title', type: 'text', required: true },
-            { key: 'slug', label: 'Slug', type: 'text', required: true, half: true, pattern: SLUG, unique: true, hint: 'The URL: /writing/<slug>.' },
+            { key: 'slug', label: 'Slug', type: 'text', required: true, half: true, pattern: SLUG, unique: true, slugFrom: 'title', hint: 'The URL: /writing/<slug>.' },
             { key: 'date', label: 'Date', type: 'date', required: true, half: true },
             {
               key: 'tag',

@@ -28,6 +28,8 @@ export interface TextField extends Base {
   keepEmpty?: boolean;
   /** Autocomplete suggestions, from the whole document. */
   suggest?: (root: unknown) => string[];
+  /** Fill in as a slug of this sibling field until edited by hand. */
+  slugFrom?: string;
 }
 
 export interface NumberField extends Base {
@@ -94,6 +96,16 @@ export type Errors = Record<string, string>;
 export type Validated = { ok: true; data: unknown } | { ok: false; errors: Errors };
 
 /* ── validation ──────────────────────────────────────────────────────── */
+
+/** 'Hello, World!' → 'hello-world' */
+export const slugify = (s: string): string =>
+  s
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
