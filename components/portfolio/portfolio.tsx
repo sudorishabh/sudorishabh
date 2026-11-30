@@ -1,13 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { profile } from '@/content/portfolio';
 import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
 import { setupPageMotion } from '@/lib/motion';
-import { copyText } from '@/lib/utils';
+import { useScrollLock } from '@/lib/scroll-lock';
+import { copyText, reducedMotion } from '@/lib/utils';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
+import { CommandPalette } from './command-palette';
 import { Contact } from './contact';
 import { Dock } from './dock';
 import { Experience } from './experience';
@@ -19,13 +21,18 @@ import { Work } from './work';
 
 /**
  * The one-page portfolio. Owns everything that crosses sections: page motion,
- * the copied-email state, and the overlays as they arrive.
+ * the copied-email state, the overlays and the global keyboard shortcuts.
  */
 export function Portfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState('');
+  const [palette, setPalette] = useState<{ open: boolean; mode: 'menu' | 'term' }>({ open: false, mode: 'menu' });
   const timers = useRef({ copy: 0, toast: 0 });
+  const galleryOpen = useRef(false);
+  const lastFocus = useRef<HTMLElement | null>(null);
+
+  useScrollLock(palette.open);
 
   useEffect(() => (rootRef.current ? setupPageMotion(rootRef.current, site.scrollReveal) : undefined), []);
 
@@ -51,6 +58,56 @@ export function Portfolio() {
     timers.current.copy = window.setTimeout(() => setCopied(false), 2000);
   }, [showToast]);
 
+  const goTo = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    const top = el ? el.getBoundingClientRect().top + window.scrollY - 24 : 0;
+    window.scrollTo({ top, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, []);
+
+  const openPalette = useCallback((mode: 'menu' | 'term' = 'menu') => {
+    lastFocus.current = document.activeElement as HTMLElement | null;
+    setPalette({ open: true, mode });
+  }, []);
+
+  /** `restore` returns focus to whatever opened the menu; skipped when a command scrolled the page. */
+  const closePalette = useCallback((restore = true) => {
+    setPalette((p) => ({ ...p, open: false }));
+    if (restore) lastFocus.current?.focus?.({ preventScroll: true });
+  }, []);
+
+  const onGalleryChange = useCallback((open: boolean) => {
+    galleryOpen.current = open;
+  }, []);
+
+  // ⌘K / Ctrl K toggles the menu, "/" opens it, "`" opens the terminal, Esc closes.
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (galleryOpen.current) return;
+    const k = (e.key || '').toLowerCase();
+    if ((e.metaKey || e.ctrlKey) && k === 'k') {
+      e.preventDefault();
+      if (palette.open) closePalette();
+      else openPalette();
+      return;
+    }
+    if (e.key === 'Escape' && palette.open) {
+      e.preventDefault();
+      closePalette();
+      return;
+    }
+    const t = e.target as HTMLElement | null;
+    const typing = !!t && (/^(input|textarea|select)$/i.test(t.tagName || '') || t.isContentEditable);
+    if (!palette.open && !typing && !e.metaKey && !e.ctrlKey && (e.key === '/' || e.key === '`')) {
+      e.preventDefault();
+      openPalette(e.key === '`' ? 'term' : 'menu');
+    }
+  });
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, []);
+
   return (
     <div
       ref={rootRef}
@@ -68,7 +125,7 @@ export function Portfolio() {
           <Hero />
           <NowSection />
           {hasSection('skills') && <Stack />}
-          {hasSection('work') && <Work />}
+          {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
           {hasSection('opensource') && <OpenSource />}
           {hasSection('experience') && <Experience />}
           <Contact
@@ -86,7 +143,17 @@ export function Portfolio() {
         </footer>
       </div>
 
-      <Dock toast={toast} />
+      <Dock
+        toast={toast}
+        onOpenPalette={() => openPalette()}
+      />
+      {palette.open && (
+        <CommandPalette
+          mode={palette.mode}
+          onClose={closePalette}
+          actions={{ goTo, copyEmail }}
+        />
+      )}
     </div>
   );
 }
