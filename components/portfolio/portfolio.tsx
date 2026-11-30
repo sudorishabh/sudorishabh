@@ -9,6 +9,7 @@ import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
 import { Hero } from './hero';
 import { Stack } from './stack';
+import { Work } from './work';
 
 /**
  * The one-page portfolio. Owns everything that crosses sections: page motion
@@ -35,6 +36,7 @@ export function Portfolio() {
         <main id='main'>
           <Hero />
           {hasSection('skills') && <Stack />}
+          {hasSection('work') && <Work />}
         </main>
 
         <SpectrumBar className='mt-24' />
