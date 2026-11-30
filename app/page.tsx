@@ -1,12 +1,6 @@
-import type { Metadata } from 'next';
-import { profile } from '@/content/portfolio';
 import { Portfolio } from '@/components/portfolio/portfolio';
 
-export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: profile.intro,
-};
-
+/* Title and description come from the root layout, which derives them from the profile. */
 export default function Home() {
   return <Portfolio />;
 }

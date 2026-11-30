@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { profile, socials } from '@/content/portfolio';
 import { site } from '@/lib/config';
 import { themeColor, themeInitScript, themeStyleSheet } from '@/lib/theme/palette';
 import { ThemeProvider } from '@/lib/theme/provider';
+import { isExternal } from '@/lib/utils';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
@@ -15,9 +17,16 @@ const serif = Instrument_Serif({
   display: 'swap',
 });
 
+const origin = `https://${profile.site}`;
+const title = `${profile.name} — ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: 'Rishabh Negi',
-  description: 'Software engineer.',
+  metadataBase: new URL(origin),
+  title,
+  description: profile.intro,
+  authors: [{ name: profile.name, url: origin }],
+  openGraph: { type: 'website', url: origin, siteName: profile.site, title, description: profile.intro },
+  twitter: { card: 'summary', title, description: profile.intro },
 };
 
 export const viewport: Viewport = {
@@ -26,6 +35,17 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: themeColor(site.defaultTheme),
 };
+
+/** schema.org Person, so search engines can tie the profiles to the site. */
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: origin,
+  email: `mailto:${profile.email}`,
+  sameAs: socials.filter((s) => isExternal(s.href)).map((s) => s.href),
+});
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -37,6 +57,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeStyleSheet() }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: personJsonLd }}
+        />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
