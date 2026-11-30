@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { profile } from '@/content/portfolio';
+import { SCRAPS } from '@/content/scraps';
 import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
 import { clearHash, useHash } from '@/lib/hooks';
@@ -159,7 +161,16 @@ export function Portfolio() {
           <p>
             © {new Date().getFullYear()} {profile.name}
           </p>
-          <p>{profile.signoff}</p>
+          <div className='flex flex-wrap gap-x-5 gap-y-2'>
+            {SCRAPS.length > 0 && (
+              <Link
+                href='/scraps'
+                className='text-fg-muted transition-colors duration-200 hover:text-fg'>
+                Scraps →
+              </Link>
+            )}
+            <p>{profile.signoff}</p>
+          </div>
         </footer>
       </div>
 

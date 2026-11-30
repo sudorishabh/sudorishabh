@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { latestNotes, noteHref } from '@/content/notes';
 import { github, now, profile, projects, skills, socials } from '@/content/portfolio';
+import { SCRAPS } from '@/content/scraps';
 import { SECTIONS } from '@/content/sections';
 import { ICONS } from '@/content/icons';
 import { useTheme } from '@/lib/theme/provider';
@@ -154,6 +155,8 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
     commands.push({ group: 'Actions', label: 'Copy email', hint: profile.email, icon: ICONS.copy, keywords: 'mail contact', run: actions.copyEmail });
     commands.push({ group: 'Actions', label: dark ? 'Light theme' : 'Dark theme', hint: '', icon: dark ? ICONS.sun : ICONS.moon, keywords: 'mode appearance theme', run: () => toggle() });
     socials.forEach((s) => commands.push({ group: 'Actions', label: 'Open ' + s.label, hint: isExternal(s.href) ? '↗' : '', icon: ICONS.external, run: () => openLink(s.href) }));
+    if (SCRAPS.length)
+      commands.push({ group: 'Actions', label: 'Scraps', hint: 'photos & notes', icon: ICONS.external, keywords: 'gallery notes thoughts photos', run: () => router.push('/scraps') });
     if (actions.openCV) commands.push({ group: 'Actions', label: 'Résumé', hint: 'printable', icon: ICONS.cv, keywords: 'cv resume print pdf', run: actions.openCV });
   }
   const q = query.trim().toLowerCase();
