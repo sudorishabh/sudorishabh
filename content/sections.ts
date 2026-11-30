@@ -1,3 +1,4 @@
+import { NOTES } from './notes';
 import { achievements, education, experience, github, projects, skills } from './portfolio';
 
 export interface SectionInfo {
@@ -17,6 +18,7 @@ const CANDIDATES: (SectionInfo & { show: boolean })[] = [
   { id: 'work', label: 'Work', tone: 2, show: projects.length > 0 },
   { id: 'opensource', label: 'Open source', tone: 3, show: github.pinned.length > 0 },
   { id: 'experience', label: 'Experience', tone: 4, show: experience.length + education.length + achievements.length > 0 },
+  { id: 'writing', label: 'Writing', tone: 5, show: NOTES.length > 0 },
   { id: 'contact', label: 'Contact', tone: 1, show: true },
 ];
 

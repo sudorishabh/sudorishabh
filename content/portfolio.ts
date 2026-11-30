@@ -8,6 +8,7 @@
  * Images: put files in /public/images and reference them as '/images/name.webp'.
  */
 import { BRAND } from './icons';
+import { NOTES, WRITING_URL } from './notes';
 
 export interface Profile {
   name: string;
@@ -138,6 +139,8 @@ export const profile: Profile = {
 export const socials: Social[] = [
   { label: 'GitHub', href: 'https://github.com/sudorishabh', icon: BRAND.github },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rishabh-negi', icon: BRAND.linkedin },
+  // Appears once there is something to read.
+  ...(NOTES.length ? [{ label: 'Writing', href: WRITING_URL, icon: BRAND.writing }] : []),
 ];
 
 export const skills: SkillGroup[] = [

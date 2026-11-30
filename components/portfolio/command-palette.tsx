@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { latestNotes, noteHref } from '@/content/notes';
 import { github, now, profile, projects, skills, socials } from '@/content/portfolio';
 import { SECTIONS } from '@/content/sections';
 import { ICONS } from '@/content/icons';
@@ -41,7 +42,7 @@ const FIRST = profile.name.split(' ')[0].toLowerCase();
 const termSections = () => [...(now ? ['now'] : []), ...SECTIONS.map((s) => s.id)];
 
 function termCommands(cv: boolean): string[] {
-  return ['help', 'whoami', 'ls', 'cd', 'cat', 'open', 'now', 'stack', 'repos', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
+  return ['help', 'whoami', 'ls', 'cd', 'cat', 'open', 'now', 'stack', 'repos', 'notes', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
 }
 
 function termHelp(cv: boolean): [string, string][] {
@@ -54,6 +55,7 @@ function termHelp(cv: boolean): [string, string][] {
     ['now', 'what I’m up to'],
     ['stack', 'tools by category'],
     ['repos', 'pinned repositories'],
+    ['notes', 'latest writing'],
     ...(cv ? ([['cv', 'printable résumé']] as [string, string][]) : []),
     ['email', 'copy my email'],
     ['theme', 'toggle light / dark'],
@@ -144,6 +146,9 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
         moves: true,
         run: () => actions.goTo('project-' + p.id),
       }),
+    );
+    latestNotes(4).forEach((n) =>
+      commands.push({ group: 'Writing', label: n.title, hint: n.read + ' min', icon: ICONS.writing, tone: 'var(--c5)', run: () => router.push(noteHref(n)) }),
     );
     commands.push({ group: 'Actions', label: 'Terminal', hint: '>', icon: ICONS.terminal, keywords: 'shell console cli command line', stay: true, run: () => enterTerm() });
     commands.push({ group: 'Actions', label: 'Copy email', hint: profile.email, icon: ICONS.copy, keywords: 'mail contact', run: actions.copyEmail });
@@ -295,6 +300,11 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
       case 'repos':
         if (github.pinned.length) github.pinned.forEach((r) => o(`★ ${compact(r.stars)}  ${r.desc}`, null, r.name));
         else o(`no pinned repos yet — try open github`, sub);
+        break;
+      case 'notes':
+      case 'writing':
+        if (latestNotes(1).length) latestNotes(4).forEach((n) => o(n.title, null, fmtDate(n.date, true)));
+        else o('no notes yet — the first one is on its way', sub);
         break;
       case 'cv':
       case 'resume':

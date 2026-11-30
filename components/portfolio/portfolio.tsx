@@ -20,6 +20,7 @@ import { OpenSource } from './open-source';
 import { Resume } from './resume';
 import { Stack } from './stack';
 import { Work } from './work';
+import { WritingList } from './writing-list';
 
 /**
  * The one-page portfolio. Owns everything that crosses sections: page motion,
@@ -146,6 +147,7 @@ export function Portfolio() {
           {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
           {hasSection('opensource') && <OpenSource />}
           {hasSection('experience') && <Experience />}
+          {hasSection('writing') && <WritingList />}
           <Contact
             copied={copied}
             onCopy={copyEmail}
