@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 const MINUTE = 60_000;
 
@@ -19,4 +19,30 @@ const noMinute = () => null;
 export function useNow(): Date | null {
   const minute = useSyncExternalStore(subscribeMinute, currentMinute, noMinute);
   return minute === null ? null : new Date(minute * MINUTE);
+}
+
+/** Live media-query match. `serverValue` is what the prerendered HTML assumes. */
+export function useMediaQuery(query: string, serverValue: boolean): boolean {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => serverValue,
+  );
+}
+
+const noSubscribe = () => () => {};
+const clientModKey = () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl');
+const serverModKey = () => '⌘';
+
+/** The platform's shortcut modifier label: ⌘ on Apple devices, Ctrl elsewhere. */
+export function useModKey(): string {
+  return useSyncExternalStore(noSubscribe, clientModKey, serverModKey);
 }

@@ -9,6 +9,7 @@ import { copyText } from '@/lib/utils';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
 import { Contact } from './contact';
+import { Dock } from './dock';
 import { Experience } from './experience';
 import { Hero } from './hero';
 import { NowSection } from './now';
@@ -23,21 +24,32 @@ import { Work } from './work';
 export function Portfolio() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
-  const copyTimer = useRef(0);
+  const [toast, setToast] = useState('');
+  const timers = useRef({ copy: 0, toast: 0 });
 
   useEffect(() => (rootRef.current ? setupPageMotion(rootRef.current, site.scrollReveal) : undefined), []);
 
   useEffect(() => {
-    const t = copyTimer;
-    return () => clearTimeout(t.current);
+    const t = timers.current;
+    return () => {
+      clearTimeout(t.copy);
+      clearTimeout(t.toast);
+    };
+  }, []);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    clearTimeout(timers.current.toast);
+    timers.current.toast = window.setTimeout(() => setToast(''), 1800);
   }, []);
 
   const copyEmail = useCallback(async () => {
     await copyText(profile.email);
     setCopied(true);
-    clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
-  }, []);
+    showToast('Email copied');
+    clearTimeout(timers.current.copy);
+    timers.current.copy = window.setTimeout(() => setCopied(false), 2000);
+  }, [showToast]);
 
   return (
     <div
@@ -73,6 +85,8 @@ export function Portfolio() {
           <p>{profile.signoff}</p>
         </footer>
       </div>
+
+      <Dock toast={toast} />
     </div>
   );
 }
