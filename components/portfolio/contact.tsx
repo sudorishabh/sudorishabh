@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import type { MouseEvent } from 'react';
 import { contactNote, profile, socials } from '@/content/portfolio';
 import { sectionNumber } from '@/content/sections';
 import { socialColor } from '@/lib/logos';
@@ -16,11 +15,9 @@ const PILL =
 interface ContactProps {
   copied: boolean;
   onCopy: () => void;
-  /** Adds a "View résumé" link that opens the printable résumé. */
-  onOpenCV?: (e: MouseEvent) => void;
 }
 
-export function Contact({ copied, onCopy, onOpenCV }: ContactProps) {
+export function Contact({ copied, onCopy }: ContactProps) {
   const { dark } = useTheme();
   return (
     <section
@@ -65,10 +62,11 @@ export function Contact({ copied, onCopy, onOpenCV }: ContactProps) {
               className='inline-flex h-10 items-center gap-[7px] rounded-full border border-line-strong px-3.5 text-[13.5px] font-medium text-fg-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg'>
               {copied ? 'Copied ✓' : 'Copy'}
             </button>
-            {onOpenCV && (
+            {profile.resumeUrl && (
               <a
                 href={profile.resumeUrl}
-                onClick={onOpenCV}
+                target={isExternal(profile.resumeUrl) ? '_blank' : undefined}
+                rel={isExternal(profile.resumeUrl) ? 'noopener noreferrer' : undefined}
                 className='inline-flex h-10 items-center px-2.5 text-[13.5px] font-medium text-fg-muted transition-colors duration-200 hover:text-fg'>
                 View résumé
               </a>

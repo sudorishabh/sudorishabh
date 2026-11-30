@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, type MouseEvent } from 'react';
+import { useRef } from 'react';
 import { github, profile, socials } from '@/content/portfolio';
 import { BRAND } from '@/content/icons';
 import { site } from '@/lib/config';
@@ -9,7 +9,7 @@ import { contrib } from '@/lib/contrib';
 import { useNow } from '@/lib/hooks';
 import { socialColor } from '@/lib/logos';
 import { useTheme } from '@/lib/theme/provider';
-import { fmtTime } from '@/lib/utils';
+import { fmtTime, isExternal } from '@/lib/utils';
 import { ArrowUpRight, BrandIcon } from '@/components/icons';
 import { MONO_LABEL } from '@/components/section-header';
 import { DotMatrix, HEAT_LEGEND, MATRIX_DEFAULT } from './dot-matrix';
@@ -21,15 +21,14 @@ interface HeroLink {
   external: boolean;
 }
 
-/** `onOpenCV` adds the Résumé link; without it the hero shows profiles only. */
-export function Hero({ onOpenCV }: { onOpenCV?: (e: MouseEvent) => void }) {
+export function Hero() {
   const readRef = useRef<HTMLParagraphElement>(null);
   const { dark } = useTheme();
   const now = useNow();
   const center = site.heroAlign === 'center';
   const links: HeroLink[] = [
     ...socials.filter((s) => s.label === 'GitHub' || s.label === 'LinkedIn').map((s) => ({ ...s, external: true })),
-    ...(onOpenCV ? [{ label: 'Résumé', href: profile.resumeUrl, icon: BRAND.resume, external: false }] : []),
+    ...(profile.resumeUrl ? [{ label: 'Résumé', href: profile.resumeUrl, icon: BRAND.resume, external: isExternal(profile.resumeUrl) }] : []),
   ];
 
   return (
@@ -126,8 +125,7 @@ export function Hero({ onOpenCV }: { onOpenCV?: (e: MouseEvent) => void }) {
                   href={s.href}
                   target={s.external ? '_blank' : undefined}
                   rel={s.external ? 'noopener noreferrer' : undefined}
-                  aria-label={s.external ? `${s.label} (opens in a new tab)` : 'View printable résumé'}
-                  onClick={s.external ? undefined : onOpenCV}
+                  aria-label={s.external ? `${s.label} (opens in a new tab)` : s.href === '#cv' ? 'View printable résumé' : s.label}
                   className='inline-flex items-center gap-[7px] text-[13.5px] text-fg-muted transition-colors duration-200 hover:text-fg'>
                   <BrandIcon
                     d={s.icon}

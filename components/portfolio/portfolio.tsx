@@ -4,6 +4,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { profile } from '@/content/portfolio';
 import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
+import { clearHash, useHash } from '@/lib/hooks';
 import { setupPageMotion } from '@/lib/motion';
 import { useScrollLock } from '@/lib/scroll-lock';
 import { copyText, reducedMotion } from '@/lib/utils';
@@ -16,6 +17,7 @@ import { Experience } from './experience';
 import { Hero } from './hero';
 import { NowSection } from './now';
 import { OpenSource } from './open-source';
+import { Resume } from './resume';
 import { Stack } from './stack';
 import { Work } from './work';
 
@@ -32,7 +34,12 @@ export function Portfolio() {
   const galleryOpen = useRef(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
-  useScrollLock(palette.open);
+  /** The résumé is an overlay addressed by #cv, so links, Back and shared URLs all work. */
+  const hash = useHash();
+  const builtInCV = profile.resumeUrl === '#cv';
+  const cvOpen = builtInCV && hash === '#cv';
+
+  useScrollLock(palette.open || cvOpen);
 
   useEffect(() => (rootRef.current ? setupPageMotion(rootRef.current, site.scrollReveal) : undefined), []);
 
@@ -75,6 +82,10 @@ export function Portfolio() {
     if (restore) lastFocus.current?.focus?.({ preventScroll: true });
   }, []);
 
+  const openCV = useCallback(() => {
+    window.location.hash = 'cv';
+  }, []);
+
   const onGalleryChange = useCallback((open: boolean) => {
     galleryOpen.current = open;
   }, []);
@@ -82,6 +93,13 @@ export function Portfolio() {
   // ⌘K / Ctrl K toggles the menu, "/" opens it, "`" opens the terminal, Esc closes.
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (galleryOpen.current) return;
+    if (cvOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        clearHash();
+      }
+      return;
+    }
     const k = (e.key || '').toLowerCase();
     if ((e.metaKey || e.ctrlKey) && k === 'k') {
       e.preventDefault();
@@ -151,7 +169,13 @@ export function Portfolio() {
         <CommandPalette
           mode={palette.mode}
           onClose={closePalette}
-          actions={{ goTo, copyEmail }}
+          actions={{ goTo, copyEmail, openCV: builtInCV ? openCV : undefined }}
+        />
+      )}
+      {builtInCV && (
+        <Resume
+          open={cvOpen}
+          onClose={clearHash}
         />
       )}
     </div>
