@@ -10,6 +10,7 @@ import { SpectrumBar } from '@/components/spectrum-bar';
 import { Experience } from './experience';
 import { Hero } from './hero';
 import { NowSection } from './now';
+import { OpenSource } from './open-source';
 import { Stack } from './stack';
 import { Work } from './work';
 
@@ -40,6 +41,7 @@ export function Portfolio() {
           <NowSection />
           {hasSection('skills') && <Stack />}
           {hasSection('work') && <Work />}
+          {hasSection('opensource') && <OpenSource />}
           {hasSection('experience') && <Experience />}
         </main>
 
