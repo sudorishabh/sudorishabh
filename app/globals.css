@@ -1,1 +1,110 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --animate-pulse-ring: pf-pulse 2.4s ease-out infinite;
+
+  @keyframes pf-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent); }
+    75%, 100% { box-shadow: 0 0 0 6px transparent; }
+  }
+}
+
+/*
+  Theme tokens → Tailwind colours (bg-surface, text-fg-muted, border-line,
+  text-c3 …). The values come from lib/theme/palette.ts, which the root
+  layout renders as one stylesheet holding both themes.
+*/
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-c4: var(--c4);
+  --color-c5: var(--c5);
+  --color-c1-soft: var(--c1-soft);
+  --color-c2-soft: var(--c2-soft);
+  --color-c3-soft: var(--c3-soft);
+  --color-c4-soft: var(--c4-soft);
+  --color-c5-soft: var(--c5-soft);
+  --color-board: var(--board);
+  --color-card: var(--card);
+  --color-polaroid: var(--polaroid);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@layer base {
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--fg); }
+  button { cursor: pointer; }
+  ::selection { background: var(--accent); color: #0A0A0B; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  input::placeholder { color: var(--fg-subtle); }
+}
+
+/* The theme toggle draws its own circular reveal; the default cross-fade would fight it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ⌘P / "Print or save PDF" prints only the résumé sheet */
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body { background: #fff !important; overflow: visible !important; }
+  [data-pf-root] { background: #fff !important; min-height: 0 !important; }
+  [data-pf-root] > :not([data-cv]) { display: none !important; }
+  [data-cv] {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    background: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-cv-bar] { display: none !important; }
+  [data-cv-sheet] {
+    zoom: 1 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
