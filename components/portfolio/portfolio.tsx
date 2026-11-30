@@ -7,7 +7,9 @@ import { site } from '@/lib/config';
 import { setupPageMotion } from '@/lib/motion';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
+import { Experience } from './experience';
 import { Hero } from './hero';
+import { NowSection } from './now';
 import { Stack } from './stack';
 import { Work } from './work';
 
@@ -35,8 +37,10 @@ export function Portfolio() {
       <div className='relative mx-auto max-w-[808px] px-5'>
         <main id='main'>
           <Hero />
+          <NowSection />
           {hasSection('skills') && <Stack />}
           {hasSection('work') && <Work />}
+          {hasSection('experience') && <Experience />}
         </main>
 
         <SpectrumBar className='mt-24' />
