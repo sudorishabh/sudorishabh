@@ -84,8 +84,11 @@ export interface Repo {
 export interface GitHubInfo {
   username: string;
   url: string;
-  /** Your real calendar as [{ date: '2026-03-14', count: 6 }, …]. null = no heatmap. */
-  calendar: { date: string; count: number }[] | null;
+  /**
+   * null = load the calendar live from GitHub (refreshed daily; set GITHUB_TOKEN
+   * to use the API). Or pin one by hand as [{ date: '2026-03-14', count: 6 }, …].
+   */
+  calendar: { date: string; count: number; level?: number }[] | null;
   repos?: number;
   prsMerged?: number;
   languages: { name: string; pct: number }[];
