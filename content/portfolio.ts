@@ -7,8 +7,8 @@
  *
  * Images: put files in /public/images and reference them as '/images/name.webp'.
  */
-import { BRAND } from './icons';
-import { NOTES, WRITING_URL } from './notes';
+import { BRAND } from "./icons";
+import { NOTES, WRITING_URL } from "./notes";
 
 export interface Profile {
   name: string;
@@ -48,7 +48,7 @@ export interface SkillGroup {
   category: string;
   items: SkillItem[];
 }
-export type ProjectLayout = 'editor' | 'dashboard' | 'terminal' | 'mobile';
+export type ProjectLayout = "editor" | "dashboard" | "terminal" | "mobile";
 export interface Shot {
   caption: string;
   image?: string;
@@ -121,70 +121,90 @@ export interface NowItem {
 }
 
 export const profile: Profile = {
-  name: 'Rishabh Negi',
-  initials: 'RN',
-  role: 'Software Engineer',
-  intro: 'I build fast product interfaces and the systems behind them — from the first pixel to the query plan.',
-  focusLine: 'Full-stack · TypeScript, React and Node',
-  matrixText: '',
-  location: 'India · remote',
-  timezone: 'Asia/Kolkata',
-  tzLabel: 'IST',
-  email: 'rishabhnegi175@gmail.com',
-  resumeUrl: '#cv',
-  site: 'sudorishabh.com',
-  signoff: 'Designed & built in India.',
+  name: "Rishabh Negi",
+  initials: "RN",
+  role: "Software Engineer",
+  intro:
+    "I build fast product interfaces and the systems behind them — from the first pixel to the query plan.",
+  focusLine: "Full-stack · TypeScript, React and Node",
+  matrixText: "",
+  location: "India · remote",
+  timezone: "Asia/Kolkata",
+  tzLabel: "IST",
+  email: "rishabhnegi175@gmail.com",
+  resumeUrl: "#cv",
+  site: "sudorishabh.com",
+  signoff: "Designed & built in India.",
 };
 
 export const socials: Social[] = [
-  { label: 'GitHub', href: 'https://github.com/sudorishabh', icon: BRAND.github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rishabh-negi', icon: BRAND.linkedin },
+  {
+    label: "GitHub",
+    href: "https://github.com/sudorishabh",
+    icon: BRAND.github,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sudorishabh",
+    icon: BRAND.linkedin,
+  },
   // Appears once there is something to read.
-  ...(NOTES.length ? [{ label: 'Writing', href: WRITING_URL, icon: BRAND.writing }] : []),
+  ...(NOTES.length
+    ? [{ label: "Writing", href: WRITING_URL, icon: BRAND.writing }]
+    : []),
 ];
 
 export const skills: SkillGroup[] = [
   {
-    category: 'Interfaces',
+    category: "Interfaces",
     items: [
-      { name: 'TypeScript', core: true },
-      { name: 'React', core: true },
-      { name: 'Next.js', core: true },
-      { name: 'Tailwind CSS' },
-      { name: 'Framer Motion' },
+      { name: "TypeScript", core: true },
+      { name: "React", core: true },
+      { name: "Next.js", core: true },
+      { name: "Tailwind CSS" },
+      { name: "Framer Motion" },
     ],
   },
   {
-    category: 'Systems',
-    items: [{ name: 'Node.js', core: true }, { name: 'PostgreSQL' }, { name: 'Prisma' }, { name: 'tRPC' }],
+    category: "Systems",
+    items: [
+      { name: "Node.js", core: true },
+      { name: "PostgreSQL" },
+      { name: "Prisma" },
+      { name: "tRPC" },
+    ],
   },
   {
-    category: 'Shipping',
-    items: [{ name: 'Docker' }, { name: 'AWS' }, { name: 'Vercel' }],
+    category: "Shipping",
+    items: [{ name: "Docker" }, { name: "AWS" }, { name: "Vercel" }],
   },
 ];
 
 export const projects: Project[] = [
   {
-    id: 'sudorishabh',
-    title: 'sudorishabh.com',
-    year: '2026',
-    kind: 'This site',
+    id: "sudorishabh",
+    title: "sudorishabh.com",
+    year: "2026",
+    kind: "This site",
     description:
-      'A portfolio driven entirely from typed content files: an interactive dot-matrix hero, a command menu with a small terminal, and a printable résumé generated from the same data.',
-    tech: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
-    live: 'https://sudorishabh.com',
-    repo: 'https://github.com/sudorishabh/sudorishabh',
-    domain: 'sudorishabh.com',
+      "A portfolio driven entirely from typed content files: an interactive dot-matrix hero, a command menu with a small terminal, and a printable résumé generated from the same data.",
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
+    live: "https://sudorishabh.com",
+    repo: "https://github.com/sudorishabh/sudorishabh",
+    domain: "sudorishabh.com",
     tone: 2,
-    layout: 'terminal',
-    shots: [{ caption: 'Hero' }, { caption: 'Command menu' }, { caption: 'Résumé' }],
+    layout: "terminal",
+    shots: [
+      { caption: "Hero" },
+      { caption: "Command menu" },
+      { caption: "Résumé" },
+    ],
   },
 ];
 
 export const github: GitHubInfo = {
-  username: 'sudorishabh',
-  url: 'https://github.com/sudorishabh',
+  username: "sudorishabh",
+  url: "https://github.com/sudorishabh",
   calendar: null,
   languages: [],
   pinned: [],
@@ -199,4 +219,5 @@ export const achievements: Achievement[] = [];
 /** What you're doing right now. null hides the panel. */
 export const now: { updated: string; items: NowItem[] } | null = null;
 
-export const contactNote = 'Got something worth building? I read everything that lands.';
+export const contactNote =
+  "Got something worth building? I read everything that lands.";
