@@ -1,0 +1,21 @@
+{
+  "tags": [
+    {
+      "name": "Engineering",
+      "tone": 3
+    },
+    {
+      "name": "Performance",
+      "tone": 1
+    },
+    {
+      "name": "Product",
+      "tone": 2
+    },
+    {
+      "name": "Craft",
+      "tone": 5
+    }
+  ],
+  "notes": []
+}

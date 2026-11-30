@@ -1,3 +1,5 @@
+import settings from '@/content/data/settings.json';
+
 export type ThemeName = 'dark' | 'light';
 export type Palette = 'spectrum' | 'sunset' | 'ocean' | 'candy';
 
@@ -19,17 +21,8 @@ export interface SiteConfig {
   scraps: { layout: 'wall' | 'board'; tilt: number };
 }
 
-export const site: SiteConfig = {
-  palette: 'spectrum',
-  defaultTheme: 'dark',
-  surface: 'neutral',
-  background: 'aurora',
-  logos: 'brand',
-  heroAlign: 'left',
-  scrollReveal: true,
-  writing: { showExcerpts: true, groupByYear: true, readerSize: 'regular' },
-  scraps: { layout: 'wall', tilt: 2.5 },
-};
+/** Edited at /admin/settings (content/data/settings.json). */
+export const site: SiteConfig = settings as SiteConfig;
 
 /** localStorage key for the visitor's theme choice. */
 export const THEME_STORAGE_KEY = 'pf-theme';

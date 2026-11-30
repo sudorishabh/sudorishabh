@@ -1,0 +1,31 @@
+[
+  {
+    "id": "sudorishabh",
+    "title": "sudorishabh.com",
+    "year": "2026",
+    "kind": "This site",
+    "description": "A portfolio driven entirely from typed content files: an interactive dot-matrix hero, a command menu with a small terminal, and a printable résumé generated from the same data.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS"
+    ],
+    "live": "https://sudorishabh.com",
+    "repo": "https://github.com/sudorishabh/sudorishabh",
+    "domain": "sudorishabh.com",
+    "tone": 2,
+    "layout": "terminal",
+    "shots": [
+      {
+        "caption": "Hero"
+      },
+      {
+        "caption": "Command menu"
+      },
+      {
+        "caption": "Résumé"
+      }
+    ]
+  }
+]

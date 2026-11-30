@@ -1,5 +1,7 @@
 /*
- * Every section of the portfolio is driven from this file.
+ * Every section of the portfolio is driven from the JSON files in
+ * content/data — edit them in the admin panel at /admin, or by hand.
+ * This module types that data and derives what the components read.
  *
  * Sections render only when they have something to show: an empty
  * `experience`, `github.pinned` or `now` hides that section, its dock entry
@@ -7,6 +9,13 @@
  *
  * Images: put files in /public/images and reference them as '/images/name.webp'.
  */
+import experienceData from "./data/experience.json";
+import githubData from "./data/github.json";
+import nowData from "./data/now.json";
+import profileData from "./data/profile.json";
+import projectsData from "./data/projects.json";
+import skillsData from "./data/skills.json";
+import socialsData from "./data/socials.json";
 import { BRAND } from "./icons";
 import { NOTES, WRITING_URL } from "./notes";
 
@@ -35,8 +44,11 @@ export interface Profile {
 export interface Social {
   label: string;
   href: string;
+  /** SVG path of the brand glyph. */
   icon: string;
 }
+/** Brand glyphs a social link can use (keys of BRAND). */
+export type SocialIcon = keyof typeof BRAND;
 export interface SkillItem {
   name: string;
   /** Year you started using it. Powers the stack timeline once every tool has one. */
@@ -123,104 +135,40 @@ export interface NowItem {
   text: string;
 }
 
-export const profile: Profile = {
-  name: "Rishabh Negi",
-  initials: "RN",
-  role: "Software Engineer",
-  intro:
-    "I build fast product interfaces and the systems behind them — from the first pixel to the query plan.",
-  focusLine: "Full-stack · TypeScript, React and Node",
-  matrixText: "",
-  location: "India · remote",
-  timezone: "Asia/Kolkata",
-  tzLabel: "IST",
-  email: "rishabhnegi175@gmail.com",
-  resumeUrl: "#cv",
-  site: "sudorishabh.com",
-  signoff: "Designed & built in India.",
-};
+export interface NowData {
+  /** YYYY-MM-DD */
+  updated: string;
+  items: NowItem[];
+}
+
+const { contactNote: note, ...profileFields } = profileData;
+
+export const profile: Profile = profileFields;
 
 export const socials: Social[] = [
-  {
-    label: "GitHub",
-    href: "https://github.com/sudorishabh",
-    icon: BRAND.github,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/sudorishabh",
-    icon: BRAND.linkedin,
-  },
+  ...(socialsData as { label: string; href: string; icon: SocialIcon }[]).map((s) => ({
+    ...s,
+    icon: BRAND[s.icon] ?? BRAND.writing,
+  })),
   // Appears once there is something to read.
   ...(NOTES.length
     ? [{ label: "Writing", href: WRITING_URL, icon: BRAND.writing }]
     : []),
 ];
 
-export const skills: SkillGroup[] = [
-  {
-    category: "Interfaces",
-    items: [
-      { name: "TypeScript", core: true },
-      { name: "React", core: true },
-      { name: "Next.js", core: true },
-      { name: "Tailwind CSS" },
-      { name: "Framer Motion" },
-    ],
-  },
-  {
-    category: "Systems",
-    items: [
-      { name: "Node.js", core: true },
-      { name: "PostgreSQL" },
-      { name: "Prisma" },
-      { name: "tRPC" },
-    ],
-  },
-  {
-    category: "Shipping",
-    items: [{ name: "Docker" }, { name: "AWS" }, { name: "Vercel" }],
-  },
-];
+export const skills: SkillGroup[] = skillsData;
 
-export const projects: Project[] = [
-  {
-    id: "sudorishabh",
-    title: "sudorishabh.com",
-    year: "2026",
-    kind: "This site",
-    description:
-      "A portfolio driven entirely from typed content files: an interactive dot-matrix hero, a command menu with a small terminal, and a printable résumé generated from the same data.",
-    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
-    live: "https://sudorishabh.com",
-    repo: "https://github.com/sudorishabh/sudorishabh",
-    domain: "sudorishabh.com",
-    tone: 2,
-    layout: "terminal",
-    shots: [
-      { caption: "Hero" },
-      { caption: "Command menu" },
-      { caption: "Résumé" },
-    ],
-  },
-];
+export const projects: Project[] = projectsData as Project[];
 
-export const github: GitHubInfo = {
-  username: "sudorishabh",
-  url: "https://github.com/sudorishabh",
-  calendar: null,
-  languages: [],
-  pinned: [],
-};
+export const github: GitHubInfo = { calendar: null, ...(githubData as Partial<GitHubInfo>) } as GitHubInfo;
 
-export const experience: Job[] = [];
+export const experience: Job[] = experienceData.jobs as Job[];
 
-export const education: School[] = [];
+export const education: School[] = experienceData.education as School[];
 
-export const achievements: Achievement[] = [];
+export const achievements: Achievement[] = experienceData.achievements as Achievement[];
 
 /** What you're doing right now. null hides the panel. */
-export const now: { updated: string; items: NowItem[] } | null = null;
+export const now: NowData | null = nowData as NowData | null;
 
-export const contactNote =
-  "Got something worth building? I read everything that lands.";
+export const contactNote: string = note;

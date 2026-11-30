@@ -1,0 +1,57 @@
+[
+  {
+    "category": "Interfaces",
+    "items": [
+      {
+        "name": "TypeScript",
+        "core": true
+      },
+      {
+        "name": "React",
+        "core": true
+      },
+      {
+        "name": "Next.js",
+        "core": true
+      },
+      {
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "Framer Motion"
+      }
+    ]
+  },
+  {
+    "category": "Systems",
+    "items": [
+      {
+        "name": "Node.js",
+        "core": true
+      },
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "Prisma"
+      },
+      {
+        "name": "tRPC"
+      }
+    ]
+  },
+  {
+    "category": "Shipping",
+    "items": [
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "AWS"
+      },
+      {
+        "name": "Vercel"
+      }
+    ]
+  }
+]
