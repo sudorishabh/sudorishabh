@@ -258,9 +258,10 @@ export function Stack() {
               const on = skill === it.name;
               const has = (it.since ?? 0) <= yr;
               const lg = logoFor(it.name, dark);
+              // Absolute, so the tile's own text never becomes the row's baseline.
               const monogram = (
                 <span
-                  className='grid size-full place-items-center rounded-[24%] font-mono text-[0.3em] leading-none font-bold tracking-[-0.04em]'
+                  className='absolute inset-0 grid place-items-center rounded-[24%] font-mono text-[0.3em] leading-none font-bold tracking-[-0.04em]'
                   style={{ background: lg.fbBg, color: lg.fbFg }}>
                   {lg.mono}
                 </span>
