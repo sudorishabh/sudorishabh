@@ -6,6 +6,7 @@ import { site } from '@/lib/config';
 import { setupPageMotion } from '@/lib/motion';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
+import { Hero } from './hero';
 
 /**
  * The one-page portfolio. Owns everything that crosses sections: page motion
@@ -29,7 +30,9 @@ export function Portfolio() {
       <Backdrop />
 
       <div className='relative mx-auto max-w-[808px] px-5'>
-        <main id='main' />
+        <main id='main'>
+          <Hero />
+        </main>
 
         <SpectrumBar className='mt-24' />
         <footer className='flex flex-wrap justify-between gap-x-6 gap-y-2 pt-5 pb-[120px] text-[12.5px] text-fg-subtle'>
