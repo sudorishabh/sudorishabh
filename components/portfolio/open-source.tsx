@@ -3,7 +3,8 @@
 import { github } from '@/content/portfolio';
 import { sectionNumber } from '@/content/sections';
 import { TECH } from '@/content/icons';
-import { contrib } from '@/lib/contrib';
+import type { Contrib } from '@/lib/contrib';
+import { useContrib } from '@/lib/contrib-context';
 import { logoFor } from '@/lib/logos';
 import { useTheme } from '@/lib/theme/provider';
 import { compact } from '@/lib/utils';
@@ -11,7 +12,7 @@ import { ArrowUpRight } from '@/components/icons';
 import { MONO_LABEL, SectionHeader, Segs } from '@/components/section-header';
 
 /** One sentence from whichever stats exist; null when there are none. */
-function summary(): string | null {
+function summary(contrib: Contrib | null): string | null {
   const parts: string[] = [];
   if (contrib) parts.push(`${contrib.total.toLocaleString('en-US')} contributions in the last year, a ${contrib.best}-day longest streak`);
   if (github.prsMerged && github.repos) parts.push(`${github.prsMerged} merged pull requests across ${github.repos} public repos`);
@@ -55,7 +56,7 @@ function ForkIcon() {
 
 export function OpenSource() {
   const { dark } = useTheme();
-  const text = summary();
+  const text = summary(useContrib());
   const langs = github.languages.map((l) => ({ ...l, color: TECH[l.name] ? logoFor(l.name, dark).lc : 'var(--fg-subtle)' }));
 
   return (

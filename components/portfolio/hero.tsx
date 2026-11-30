@@ -5,14 +5,15 @@ import { useRef } from 'react';
 import { github, profile, socials } from '@/content/portfolio';
 import { BRAND } from '@/content/icons';
 import { site } from '@/lib/config';
-import { contrib } from '@/lib/contrib';
+import { matrixCaption } from '@/lib/contrib';
+import { useContrib } from '@/lib/contrib-context';
 import { useNow } from '@/lib/hooks';
 import { socialColor } from '@/lib/logos';
 import { useTheme } from '@/lib/theme/provider';
 import { fmtTime, isExternal } from '@/lib/utils';
 import { ArrowUpRight, BrandIcon } from '@/components/icons';
 import { MONO_LABEL } from '@/components/section-header';
-import { DotMatrix, HEAT_LEGEND, MATRIX_DEFAULT } from './dot-matrix';
+import { DotMatrix, HEAT_LEGEND } from './dot-matrix';
 
 interface HeroLink {
   label: string;
@@ -24,6 +25,7 @@ interface HeroLink {
 export function Hero() {
   const readRef = useRef<HTMLParagraphElement>(null);
   const { dark } = useTheme();
+  const contrib = useContrib();
   const now = useNow();
   const center = site.heroAlign === 'center';
   const links: HeroLink[] = [
@@ -40,12 +42,11 @@ export function Hero() {
       <div
         data-hero=''
         className={`mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${MONO_LABEL} text-fg-subtle`}>
-        {/* Rewritten on hover by the matrix; the server's copy may be a day stale. */}
+        {/* Rewritten on hover by the matrix. */}
         <p
           ref={readRef}
-          suppressHydrationWarning
           className='min-w-0'>
-          {MATRIX_DEFAULT}
+          {matrixCaption(contrib)}
         </p>
         <div className='flex items-center gap-[5px]'>
           {contrib && (

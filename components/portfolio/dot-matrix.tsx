@@ -3,7 +3,8 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { profile } from '@/content/portfolio';
 import { site } from '@/lib/config';
-import { contrib } from '@/lib/contrib';
+import { matrixCaption } from '@/lib/contrib';
+import { useContrib } from '@/lib/contrib-context';
 import { useTheme } from '@/lib/theme/provider';
 import { reducedMotion } from '@/lib/utils';
 
@@ -11,10 +12,6 @@ import { reducedMotion } from '@/lib/utils';
 const HEAT_ALPHA = [0.28, 0.75, 0.85, 0.93, 1];
 
 export const HEAT_LEGEND = ['color-mix(in oklch, var(--fg) 28%, transparent)', 'var(--c4)', 'var(--c3)', 'var(--c2)', 'var(--c1)'];
-
-export const MATRIX_DEFAULT = contrib
-  ? `${contrib.total.toLocaleString('en-US')} contributions in the last year — one dot per day`
-  : 'Move through the name — click to scatter it';
 
 interface Dot {
   hx: number;
@@ -43,6 +40,7 @@ interface MatrixApi {
  */
 export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement | null> }) {
   const { theme } = useTheme();
+  const contrib = useContrib();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const api = useRef<MatrixApi | null>(null);
@@ -96,7 +94,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
     const setRead = (t: string | null) => {
       const el = readRef.current;
       if (!el) return;
-      el.textContent = t || MATRIX_DEFAULT;
+      el.textContent = t || matrixCaption(contrib);
       el.style.color = t ? 'var(--fg)' : '';
     };
 
@@ -308,7 +306,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       window.removeEventListener('resize', onResize);
       api.current = null;
     };
-  }, [readRef]);
+  }, [readRef, contrib]);
 
   useEffect(() => {
     api.current?.recolor();

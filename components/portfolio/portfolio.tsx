@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { profile } from '@/content/portfolio';
 import { SCRAPS } from '@/content/scraps';
 import { hasSection } from '@/content/sections';
 import { site } from '@/lib/config';
+import { buildContrib, type ContributionDay } from '@/lib/contrib';
+import { ContribProvider } from '@/lib/contrib-context';
 import { clearHash, useHash } from '@/lib/hooks';
 import { setupPageMotion } from '@/lib/motion';
 import { useScrollLock } from '@/lib/scroll-lock';
@@ -28,8 +30,9 @@ import { WritingList } from './writing-list';
  * The one-page portfolio. Owns everything that crosses sections: page motion,
  * the copied-email state, the overlays and the global keyboard shortcuts.
  */
-export function Portfolio() {
+export function Portfolio({ contributions }: { contributions: ContributionDay[] | null }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const contrib = useMemo(() => buildContrib(contributions), [contributions]);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState('');
   const [palette, setPalette] = useState<{ open: boolean; mode: 'menu' | 'term' }>({ open: false, mode: 'menu' });
@@ -130,67 +133,69 @@ export function Portfolio() {
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      data-pf-root=''
-      className='relative min-h-screen overflow-x-clip'>
-      <a
-        href='#main'
-        className='fixed top-3 -left-[9999px] z-[100] rounded-full bg-fg px-3.5 py-2 text-[13px] font-medium text-bg focus:left-4'>
-        Skip to content
-      </a>
-      <Backdrop />
+    <ContribProvider value={contrib}>
+      <div
+        ref={rootRef}
+        data-pf-root=''
+        className='relative min-h-screen overflow-x-clip'>
+        <a
+          href='#main'
+          className='fixed top-3 -left-[9999px] z-[100] rounded-full bg-fg px-3.5 py-2 text-[13px] font-medium text-bg focus:left-4'>
+          Skip to content
+        </a>
+        <Backdrop />
 
-      <div className='relative mx-auto max-w-[808px] px-5'>
-        <main id='main'>
-          <Hero />
-          <NowSection />
-          {hasSection('skills') && <Stack />}
-          {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
-          {hasSection('opensource') && <OpenSource />}
-          {hasSection('experience') && <Experience />}
-          {hasSection('writing') && <WritingList />}
-          <Contact
-            copied={copied}
-            onCopy={copyEmail}
+        <div className='relative mx-auto max-w-[808px] px-5'>
+          <main id='main'>
+            <Hero />
+            <NowSection />
+            {hasSection('skills') && <Stack />}
+            {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
+            {hasSection('opensource') && <OpenSource />}
+            {hasSection('experience') && <Experience />}
+            {hasSection('writing') && <WritingList />}
+            <Contact
+              copied={copied}
+              onCopy={copyEmail}
+            />
+          </main>
+
+          <SpectrumBar className='mt-24' />
+          <footer className='flex flex-wrap justify-between gap-x-6 gap-y-2 pt-5 pb-[120px] text-[12.5px] text-fg-subtle'>
+            <p>
+              © {new Date().getFullYear()} {profile.name}
+            </p>
+            <div className='flex flex-wrap gap-x-5 gap-y-2'>
+              {SCRAPS.length > 0 && (
+                <Link
+                  href='/scraps'
+                  className='text-fg-muted transition-colors duration-200 hover:text-fg'>
+                  Scraps →
+                </Link>
+              )}
+              <p>{profile.signoff}</p>
+            </div>
+          </footer>
+        </div>
+
+        <Dock
+          toast={toast}
+          onOpenPalette={() => openPalette()}
+        />
+        {palette.open && (
+          <CommandPalette
+            mode={palette.mode}
+            onClose={closePalette}
+            actions={{ goTo, copyEmail, openCV: builtInCV ? openCV : undefined }}
           />
-        </main>
-
-        <SpectrumBar className='mt-24' />
-        <footer className='flex flex-wrap justify-between gap-x-6 gap-y-2 pt-5 pb-[120px] text-[12.5px] text-fg-subtle'>
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <div className='flex flex-wrap gap-x-5 gap-y-2'>
-            {SCRAPS.length > 0 && (
-              <Link
-                href='/scraps'
-                className='text-fg-muted transition-colors duration-200 hover:text-fg'>
-                Scraps →
-              </Link>
-            )}
-            <p>{profile.signoff}</p>
-          </div>
-        </footer>
+        )}
+        {builtInCV && (
+          <Resume
+            open={cvOpen}
+            onClose={clearHash}
+          />
+        )}
       </div>
-
-      <Dock
-        toast={toast}
-        onOpenPalette={() => openPalette()}
-      />
-      {palette.open && (
-        <CommandPalette
-          mode={palette.mode}
-          onClose={closePalette}
-          actions={{ goTo, copyEmail, openCV: builtInCV ? openCV : undefined }}
-        />
-      )}
-      {builtInCV && (
-        <Resume
-          open={cvOpen}
-          onClose={clearHash}
-        />
-      )}
-    </div>
+    </ContribProvider>
   );
 }
