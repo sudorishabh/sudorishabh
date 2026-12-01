@@ -307,6 +307,7 @@ function FieldControl({ field, value, onChange, path }: { field: Field; value: u
       return (
         <fieldset className='flex flex-col gap-4 rounded-xl border border-line p-4'>
           <legend className={`${LABEL} px-1.5`}>{field.label}</legend>
+          {field.hint && <p className='-mt-1 text-[12.5px] leading-[1.45] text-fg-subtle'>{field.hint}</p>}
           <FieldsGrid
             fields={field.fields}
             value={value}

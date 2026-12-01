@@ -89,6 +89,8 @@ export interface ListField extends Base {
 export interface GroupField extends Base {
   type: 'group';
   fields: Field[];
+  /** May be left out; dropped from the saved data while every field inside is empty. */
+  optional?: boolean;
 }
 
 export type Field = TextField | NumberField | BoolField | SelectField | ToneField | TagsField | LinesField | BlocksField | ListField | GroupField;
@@ -196,8 +198,9 @@ function checkField(f: Field, raw: unknown, path: string, errors: Errors): unkno
       return checkBlocks(f, raw, path, errors);
 
     case 'group': {
-      if (!isObj(raw)) return fail(`${f.label} is missing.`);
-      return checkObject(f.fields, raw, path, errors);
+      if (!isObj(raw)) return f.optional ? undefined : fail(`${f.label} is missing.`);
+      const out = checkObject(f.fields, raw, path, errors);
+      return f.optional && !Object.keys(out).length ? undefined : out;
     }
 
     case 'list': {
