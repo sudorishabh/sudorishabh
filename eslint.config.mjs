@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local design reference, not part of the build.
     "aarav-portfolio/**",
+    "portfolio-react/**",
   ]),
 ]);
 
