@@ -19,25 +19,57 @@ pnpm lint
 
 ## Edit content
 
-All copy lives in typed data files — no component changes needed.
+Edit everything in the admin panel at `/admin` (below), or by hand in the JSON files in `content/data/`. Either way no component changes are needed.
 
 | File | What it controls |
 | --- | --- |
-| `content/portfolio.ts` | Profile, socials, stack, projects, GitHub, experience, education, certifications, "Now" |
-| `content/notes.ts` | Writing notes (the latest four also appear on the portfolio) |
-| `content/scraps.ts` | The scraps wall |
-| `content/icons.ts` | Brand glyphs and the tech → logo/colour registry |
-| `lib/config.ts` | Palette, default theme, tinted surfaces, hero background, logo style, motion, writing and scraps layout |
+| `content/data/profile.json` | Name, intro, contact details, contact note, footer sign-off |
+| `content/data/socials.json` | Profile links (icon is a key of `BRAND` in `content/icons.ts`) |
+| `content/data/skills.json` | Stack categories and tools |
+| `content/data/projects.json` | Work: projects, links, galleries |
+| `content/data/experience.json` | Jobs, education, certifications and talks |
+| `content/data/github.json` | GitHub account, pinned repositories, language mix |
+| `content/data/now.json` | The "Now" panel (`null` hides it) |
+| `content/data/notes.json` | Writing notes and topic colours |
+| `content/data/scraps.json` | The scraps wall |
+| `content/data/settings.json` | Palette, default theme, surfaces, hero background, logo style, motion, writing and scraps layout |
 
-Sections render only when they have content. An empty `experience`, `github.pinned`, `now`, `NOTES` or `SCRAPS` hides the matching section, its dock entry, its command-menu items and its links, and the section numbering closes up. Fill one in and it appears.
+`content/portfolio.ts`, `notes.ts`, `scraps.ts` and `lib/config.ts` type this data and derive what components read. `content/icons.ts` holds brand glyphs and the tech → logo/colour registry.
+
+Sections render only when they have content. An empty experience, pinned-repo list, "Now", notes or scraps hides the matching section, its dock entry, its command-menu items and its links, and the section numbering closes up. Fill one in and it appears.
 
 A few features wait for data:
 
-- **Stack timeline** — give every skill a `since` year and the play/scrub timeline appears.
-- **Contribution heatmap** — set `github.calendar` to `[{ date: '2026-03-14', count: 6 }, …]` and the hero's dots take that day's colour, with a hover readout. Without it the name sweeps the palette and no numbers are shown.
-- **Screenshots** — set `project.image` or `shots[].image` (16:10). Until then an illustrated placeholder is drawn.
+- **Stack timeline** — give every tool a "using since" year and the play/scrub timeline appears.
+- **Contribution heatmap** — loaded live from GitHub on the server and refreshed daily (`GITHUB_TOKEN` switches to the GraphQL API). To pin one by hand, add `"calendar": [{ "date": "2026-03-14", "count": 6 }, …]` to `github.json`.
+- **Screenshots** — set a project's cover image or gallery images (16:10). Until then an illustrated placeholder is drawn.
 
 Images go in `public/images/` and are referenced as `/images/…`.
+
+## Admin panel
+
+`/admin` is a password-protected editor for every file above, plus a media library for images.
+
+- **Sign in** with `ADMIN_PASSWORD`. Sessions are an HttpOnly cookie signed with `ADMIN_SESSION_SECRET` (falls back to the password, so changing it signs you out everywhere) and last seven days.
+- **Saving in production** commits the changed JSON file (or uploaded image) to the repository through the GitHub API. The host redeploys on push, so changes go live in about a minute. Each save is one commit, so history and rollback come from git.
+- **Saving in development** (`pnpm dev`) writes straight to the files in your checkout. Commit them yourself.
+- **Conflicts** — every save carries the version it was based on. If the file changed meanwhile (another tab, a push), the save is refused and the editor offers a reload.
+- **Validation** — one schema per file in `lib/admin/docs.ts` drives both the form and the server-side checks. To add a field, add it to the type, the JSON and that schema.
+- **Images** — PNG, JPEG, WebP, GIF or AVIF up to 4 MB, type-checked from the file's bytes. SVG uploads are refused because they can carry script.
+
+Environment (copy `.env.example` to `.env.local`):
+
+| Variable | Needed for |
+| --- | --- |
+| `ADMIN_PASSWORD` | Signing in. Without it the panel stays locked. |
+| `ADMIN_SESSION_SECRET` | Optional. A long random string to sign sessions with. |
+| `GITHUB_CONTENT_TOKEN` | Saving in production. A fine-grained token for this repository with **Contents: Read and write**. |
+| `GITHUB_CONTENT_REPO` | `owner/name`. On Vercel it defaults to the deployed repository. |
+| `GITHUB_CONTENT_BRANCH` | Branch to commit to. Defaults to `main`. |
+| `ADMIN_STORAGE` | Set to `local` to write files on disk in production (a VPS with a persistent checkout). |
+| `GITHUB_TOKEN` | Optional, read-only: the contribution heatmap via GraphQL. |
+
+Without a content token in production the panel opens read-only, showing the content bundled with the deploy.
 
 ## Theming
 
