@@ -60,7 +60,7 @@ export interface SkillGroup {
   category: string;
   items: SkillItem[];
 }
-export type ProjectLayout = "editor" | "dashboard" | "terminal" | "mobile";
+export type ProjectLayout = "editor" | "dashboard" | "terminal" | "mobile" | "chat";
 export interface Shot {
   caption: string;
   image?: string;

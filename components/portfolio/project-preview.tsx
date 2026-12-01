@@ -4,7 +4,7 @@ import { reducedMotion } from '@/lib/utils';
 
 /*
   The illustrated first slide for projects without a screenshot: a browser,
-  terminal or phone sketched on a 480×300 canvas and scaled to the frame.
+  terminal, chat or phone sketched on a 480×300 canvas and scaled to the frame.
   Deliberately content-free — skeleton bars rather than invented numbers —
   so it reads as a placeholder until a real `image` replaces it.
 */
@@ -204,6 +204,76 @@ function Terminal({ p, tint }: PreviewProps) {
   );
 }
 
+/** An assistant thread: a question, two tool calls, a cited answer and the composer. */
+function Chat({ tint, tintSoft }: PreviewProps) {
+  const chip = 'inline-flex items-center gap-1.5 self-start rounded-[5px] border border-line px-[7px] py-[5px] font-mono text-[8px] leading-none';
+  return (
+    <div className='flex h-full flex-col gap-[7px] px-3.5 py-3'>
+      <span
+        data-live='line'
+        data-i='0'
+        className='flex w-[46%] flex-col gap-[5px] self-end rounded-[9px_9px_2px_9px] bg-surface-2 px-[9px] py-2'>
+        <span className={`h-1 w-full ${BAR_LINE}`} />
+        <span className={`h-1 w-[62%] ${BAR_LINE}`} />
+      </span>
+      {[46, 34].map((w, k) => (
+        <span
+          key={w}
+          data-live='line'
+          data-i={k + 1}
+          className={chip}>
+          <span style={{ color: tint }}>→</span>
+          <span
+            className='h-1 rounded-[3px] bg-line-strong'
+            style={{ width: w * 1.6 }}
+          />
+          <span className='h-1 w-3 rounded-[3px] bg-line' />
+        </span>
+      ))}
+      <div
+        data-live='line'
+        data-i='3'
+        className='flex w-[78%] flex-col gap-[6px] rounded-[9px_9px_9px_2px] px-2.5 py-2.5'
+        style={{ background: tintSoft }}>
+        <span className={`h-1 w-[96%] ${BAR_LINE}`} />
+        <span className={`h-1 w-[88%] ${BAR_LINE}`} />
+        <span className={`h-1 w-[54%] ${BAR_LINE}`} />
+        <span className='mt-0.5 flex gap-1'>
+          {[22, 30].map((w) => (
+            <span
+              key={w}
+              className='flex h-[11px] items-center rounded bg-bg px-[5px]'>
+              <span
+                className='h-[3px] rounded-[2px] bg-line-strong'
+                style={{ width: w }}
+              />
+            </span>
+          ))}
+        </span>
+      </div>
+      <span
+        data-live='line'
+        data-i='4'
+        className='flex items-center gap-2'>
+        <span
+          className='h-[3px] w-6 rounded-[2px]'
+          style={{ background: tint }}
+        />
+        <span className='h-[3px] w-4 rounded-[2px] bg-line' />
+        <span className='h-[3px] w-7 rounded-[2px] bg-line' />
+      </span>
+      <div className='mt-auto flex h-6 flex-none items-center gap-1.5 rounded-[7px] border border-line px-2'>
+        <span
+          data-live='blink'
+          className='h-2.5 w-[1.5px]'
+          style={{ background: tint }}
+        />
+        <span className='h-1 w-[30%] rounded-[3px] bg-line' />
+      </div>
+    </div>
+  );
+}
+
 function Mobile({ p, tintSoft, tint }: PreviewProps) {
   return (
     <div
@@ -246,6 +316,7 @@ export function ProjectPreview(props: PreviewProps) {
       {p.layout === 'editor' && <Editor {...props} />}
       {p.layout === 'dashboard' && <Dashboard {...props} />}
       {p.layout === 'terminal' && <Terminal {...props} />}
+      {p.layout === 'chat' && <Chat {...props} />}
     </Browser>
   );
 }

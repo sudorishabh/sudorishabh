@@ -180,7 +180,7 @@ export const DOCS: DocDef[] = [
           { key: 'repo', label: 'Repository', type: 'url', half: true },
           { key: 'domain', label: 'Domain shown', type: 'text', required: true, half: true, placeholder: 'example.com' },
           { key: 'tone', label: 'Colour', type: 'tone', half: true },
-          { key: 'layout', label: 'Illustration', type: 'select', required: true, half: true, options: ['editor', 'dashboard', 'terminal', 'mobile'], hint: 'Drawn until you set an image.' },
+          { key: 'layout', label: 'Illustration', type: 'select', required: true, half: true, options: ['editor', 'dashboard', 'terminal', 'mobile', 'chat'], hint: 'Drawn until you set an image.' },
           {
             key: 'term',
             label: 'Terminal lines',
