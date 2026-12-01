@@ -97,6 +97,8 @@ export interface Project {
   /** Illustrated first slide, shown until you set `image`. */
   layout: ProjectLayout;
   image?: string;
+  /** Kept in the admin panel but left off the site. */
+  draft?: boolean;
   /** Terminal illustration text (layout 'terminal'). */
   term?: TermLines;
   /** Square app icon. Falls back to the first letter. */
@@ -177,7 +179,7 @@ export const socials: Social[] = [
 
 export const skills: SkillGroup[] = skillsData;
 
-export const projects: Project[] = projectsData as Project[];
+export const projects: Project[] = (projectsData as Project[]).filter((p) => !p.draft);
 
 export const github: GitHubInfo = { calendar: null, ...(githubData as Partial<GitHubInfo>) } as GitHubInfo;
 

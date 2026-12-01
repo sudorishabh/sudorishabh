@@ -29,6 +29,8 @@ export interface Note {
   tag: string;
   excerpt: string;
   body: Block[];
+  /** Kept in the admin panel but not published. */
+  draft?: boolean;
 }
 
 export const WRITING_URL = '/writing';
@@ -36,7 +38,8 @@ export const WRITING_URL = '/writing';
 /** Topic → palette colour (1–5). Topics not listed here use colour 4. */
 export const TAGS: Record<string, number> = Object.fromEntries(notesData.tags.map((t) => [t.name, t.tone]));
 
-export const NOTES: Note[] = notesData.notes as Note[];
+/** Published notes only; drafts get no page, feed entry or listing. */
+export const NOTES: Note[] = (notesData.notes as Note[]).filter((n) => !n.draft);
 
 export const SORTED_NOTES: Note[] = [...NOTES].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 

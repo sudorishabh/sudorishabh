@@ -35,8 +35,10 @@ export interface Scrap {
   note?: string;
   url?: string;
   body?: string[];
+  /** Kept in the admin panel but left off the wall. */
+  draft?: boolean;
 }
 
-export const SCRAPS: Scrap[] = scrapsData as Scrap[];
+export const SCRAPS: Scrap[] = (scrapsData as Scrap[]).filter((s) => !s.draft);
 
 export const SORTED_SCRAPS: Scrap[] = [...SCRAPS].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

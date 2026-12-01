@@ -167,7 +167,7 @@ export const DOCS: DocDef[] = [
       list: {
         addLabel: 'Add project',
         itemLabel: (p) => s(p.title) || 'New project',
-        itemMeta: (p) => [s(p.kind), s(p.year)].filter(Boolean).join(' · '),
+        itemMeta: (p) => [p.draft ? 'Draft' : '', s(p.kind), s(p.year)].filter(Boolean).join(' · '),
         newItem: () => ({ id: '', title: '', year: String(YEAR), kind: '', description: '', tech: [], domain: '', tone: 1, layout: 'editor', shots: [] }),
         fields: [
           { key: 'title', label: 'Title', type: 'text', required: true, half: true },
@@ -175,6 +175,7 @@ export const DOCS: DocDef[] = [
           { key: 'kind', label: 'Kind', type: 'text', required: true, half: true, placeholder: 'Side project' },
           { key: 'year', label: 'Year', type: 'text', required: true, half: true },
           { key: 'description', label: 'Description', type: 'textarea', required: true },
+          { key: 'draft', label: 'Draft', type: 'bool', omitFalse: true, hint: 'Saved here but hidden on the site.' },
           { key: 'tech', label: 'Tech', type: 'tags', placeholder: 'Add a tool and press Enter' },
           { key: 'live', label: 'Live URL', type: 'url', half: true },
           { key: 'repo', label: 'Repository', type: 'url', half: true },
@@ -317,7 +318,7 @@ export const DOCS: DocDef[] = [
           type: 'list',
           addLabel: 'New note',
           itemLabel: (n) => s(n.title) || 'Untitled note',
-          itemMeta: (n) => [s(n.date), s(n.tag)].filter(Boolean).join(' · '),
+          itemMeta: (n) => [n.draft ? 'Draft' : '', s(n.date), s(n.tag)].filter(Boolean).join(' · '),
           newItem: () => ({ slug: '', title: '', date: today(), read: 3, tag: '', excerpt: '', body: [['p', '']] }),
           fields: [
             { key: 'title', label: 'Title', type: 'text', required: true },
@@ -333,6 +334,7 @@ export const DOCS: DocDef[] = [
             },
             { key: 'read', label: 'Read time (min)', type: 'number', required: true, min: 1, max: 120, half: true },
             { key: 'excerpt', label: 'Excerpt', type: 'textarea', required: true, hint: 'One line that makes someone want to read the rest.' },
+            { key: 'draft', label: 'Draft', type: 'bool', omitFalse: true, hint: 'Saved here but hidden on the site.' },
             { key: 'body', label: 'Body', type: 'blocks', required: true, hint: 'Wrap inline code in `backticks`.' },
           ],
         },
@@ -363,7 +365,7 @@ export const DOCS: DocDef[] = [
       list: {
         addLabel: 'Add scrap',
         itemLabel: (sc) => s(sc.caption) || s(sc.title) || s(sc.text) || 'New scrap',
-        itemMeta: (sc) => [s(sc.type), s(sc.date)].filter(Boolean).join(' · '),
+        itemMeta: (sc) => [sc.draft ? 'Draft' : '', s(sc.type), s(sc.date)].filter(Boolean).join(' · '),
         newItem: () => ({ id: `s${Date.now().toString(36)}`, type: 'thought', date: today(), text: '' }),
         fields: [
           { key: 'type', label: 'Type', type: 'select', required: true, half: true, options: SCRAP_TYPES },
@@ -385,6 +387,7 @@ export const DOCS: DocDef[] = [
           { key: 'url', label: 'Listen link', type: 'url', showIf: is('music') },
           { key: 'body', label: 'Body', type: 'lines', required: true, hint: 'Separate paragraphs with a blank line.', showIf: is('note') },
           { key: 'note', label: 'Note', type: 'textarea', showIf: is('link', 'music') },
+          { key: 'draft', label: 'Draft', type: 'bool', omitFalse: true, hint: 'Saved here but hidden on the site.' },
         ],
       },
     },
