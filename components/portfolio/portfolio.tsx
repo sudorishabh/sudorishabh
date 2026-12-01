@@ -14,6 +14,7 @@ import { useScrollLock } from '@/lib/scroll-lock';
 import { copyText, reducedMotion } from '@/lib/utils';
 import { Backdrop } from '@/components/backdrop';
 import { SpectrumBar } from '@/components/spectrum-bar';
+import { AskPortfolio, type AskHandle } from './ask';
 import { CommandPalette } from './command-palette';
 import { Contact } from './contact';
 import { Dock } from './dock';
@@ -30,8 +31,9 @@ import { WritingList } from './writing-list';
  * The one-page portfolio. Owns everything that crosses sections: page motion,
  * the copied-email state, the overlays and the global keyboard shortcuts.
  */
-export function Portfolio({ contributions }: { contributions: ContributionDay[] | null }) {
+export function Portfolio({ contributions, askEnabled }: { contributions: ContributionDay[] | null; askEnabled: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const askRef = useRef<AskHandle>(null);
   const contrib = useMemo(() => buildContrib(contributions), [contributions]);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState('');
@@ -148,6 +150,12 @@ export function Portfolio({ contributions }: { contributions: ContributionDay[] 
         <div className='relative mx-auto max-w-[808px] px-5'>
           <main id='main'>
             <Hero />
+            {askEnabled && (
+              <AskPortfolio
+                ref={askRef}
+                goTo={goTo}
+              />
+            )}
             <NowSection />
             {hasSection('skills') && <Stack />}
             {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
