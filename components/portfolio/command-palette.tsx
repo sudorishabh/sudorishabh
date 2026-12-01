@@ -37,17 +37,21 @@ export interface PaletteActions {
   copyEmail: () => void;
   /** Opens the printable résumé; omit to leave it out of the menu. */
   openCV?: () => void;
+  /** Ask my portfolio; omit when it isn't configured. */
+  ask?: (q: string) => void;
+  focusAsk?: () => void;
 }
 
 const FIRST = profile.name.split(' ')[0].toLowerCase();
 const termSections = () => [...(now ? ['now'] : []), ...SECTIONS.map((s) => s.id)];
 
-function termCommands(cv: boolean): string[] {
-  return ['help', 'whoami', 'ls', 'cd', 'cat', 'open', 'now', 'stack', 'repos', 'notes', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
+function termCommands(cv: boolean, ask: boolean): string[] {
+  return ['help', ...(ask ? ['ask'] : []), 'whoami', 'ls', 'cd', 'cat', 'open', 'now', 'stack', 'repos', 'notes', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
 }
 
-function termHelp(cv: boolean): [string, string][] {
+function termHelp(cv: boolean, ask: boolean): [string, string][] {
   return [
+    ...(ask ? ([['ask <question>', 'ask my portfolio anything']] as [string, string][]) : []),
     ['whoami', 'who you’re talking to'],
     ['ls', 'list sections and projects'],
     ['cd <section>', 'jump to a section'],
@@ -91,6 +95,7 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
   const { theme, dark, toggle } = useTheme();
   const router = useRouter();
   const cv = !!actions.openCV;
+  const canAsk = !!actions.ask;
   const [query, setQuery] = useState('');
   const [sel, setSel] = useState(0);
   const [term, setTerm] = useState(mode === 'term');
@@ -151,6 +156,22 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
     latestNotes(4).forEach((n) =>
       commands.push({ group: 'Writing', label: n.title, hint: n.read + ' min', icon: ICONS.writing, tone: 'var(--c5)', run: () => router.push(noteHref(n)) }),
     );
+    if (actions.focusAsk) {
+      const focusAsk = actions.focusAsk;
+      commands.push({
+        group: 'Actions',
+        label: 'Ask my portfolio',
+        hint: '',
+        icon: ICONS.ask,
+        tone: 'var(--accent)',
+        keywords: 'ai chat question claude',
+        moves: true,
+        run: () => {
+          actions.goTo('ask');
+          window.setTimeout(focusAsk, 450);
+        },
+      });
+    }
     commands.push({ group: 'Actions', label: 'Terminal', hint: '>', icon: ICONS.terminal, keywords: 'shell console cli command line', stay: true, run: () => enterTerm() });
     commands.push({ group: 'Actions', label: 'Copy email', hint: profile.email, icon: ICONS.copy, keywords: 'mail contact', run: actions.copyEmail });
     commands.push({ group: 'Actions', label: dark ? 'Light theme' : 'Dark theme', hint: '', icon: dark ? ICONS.sun : ICONS.moon, keywords: 'mode appearance theme', run: () => toggle() });
@@ -161,6 +182,23 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
   }
   const q = query.trim().toLowerCase();
   const filtered = q ? commands.filter((c) => `${c.label} ${c.group} ${c.keywords || ''}`.toLowerCase().includes(q)) : commands;
+  // Anything longer than a word or two can go straight to Ask.
+  if (actions.ask && q.length >= 3) {
+    const ask = actions.ask;
+    const question = query.trim();
+    filtered.push({
+      group: 'Ask my portfolio',
+      label: `“${question}”`,
+      hint: '↵',
+      icon: ICONS.ask,
+      tone: 'var(--accent)',
+      moves: true,
+      run: () => {
+        actions.goTo('ask');
+        ask(question);
+      },
+    });
+  }
   const active = Math.max(0, Math.min(sel, filtered.length - 1));
 
   useEffect(() => {
@@ -210,7 +248,7 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
     const sp = v.indexOf(' ');
     const head = sp < 0 ? '' : v.slice(0, sp + 1);
     const tail = (sp < 0 ? v : v.slice(sp + 1)).toLowerCase();
-    const opts = sp < 0 ? termCommands(cv) : termArgs(v.slice(0, sp).toLowerCase(), cv);
+    const opts = sp < 0 ? termCommands(cv, canAsk) : termArgs(v.slice(0, sp).toLowerCase(), cv);
     const m = opts.filter((o) => o.indexOf(tail) === 0);
     if (m.length === 1) setInput(head + m[0] + (sp < 0 && termArgs(m[0], cv).length ? ' ' : ''));
     else if (m.length > 1) setLines((l) => [...l, { pre: '$', v, c: 'var(--fg)' }, { v: m.join('   ') }]);
@@ -236,10 +274,24 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
       case '':
         break;
       case 'help':
-        termHelp(cv).forEach(([k, v]) => o(v, null, k));
+        termHelp(cv, canAsk).forEach(([k, v]) => o(v, null, k));
         o('');
         o('tab completes · ↑ ↓ history · esc closes', sub);
         break;
+      case 'ask': {
+        const question = cmd.slice(name.length).trim();
+        if (!actions.ask) o(`command not found: ${name} — try help`, err);
+        else if (!question) o('usage: ask <question>', err);
+        else {
+          const ask = actions.ask;
+          close = true;
+          after = () => {
+            actions.goTo('ask');
+            ask(question);
+          };
+        }
+        break;
+      }
       case 'whoami':
         o(`${P.name} — ${P.role}`, 'var(--fg)');
         o(`${P.focusLine} · ${P.location}`);

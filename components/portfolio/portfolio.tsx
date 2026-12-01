@@ -194,7 +194,13 @@ export function Portfolio({ contributions, askEnabled }: { contributions: Contri
           <CommandPalette
             mode={palette.mode}
             onClose={closePalette}
-            actions={{ goTo, copyEmail, openCV: builtInCV ? openCV : undefined }}
+            actions={{
+              goTo,
+              copyEmail,
+              openCV: builtInCV ? openCV : undefined,
+              ask: askEnabled ? (q) => askRef.current?.ask(q) : undefined,
+              focusAsk: askEnabled ? () => askRef.current?.focus() : undefined,
+            }}
           />
         )}
         {builtInCV && (
