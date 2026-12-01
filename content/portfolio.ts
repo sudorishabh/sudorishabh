@@ -65,6 +65,23 @@ export interface Shot {
   caption: string;
   image?: string;
 }
+/** Text in the terminal illustration. Any line left out keeps its default. */
+export interface TermLines {
+  /** Prompt directory. Default: ~/<id>. */
+  cwd?: string;
+  /** First command, typed out. Default: pnpm install. */
+  command?: string;
+  /** Dimmed output under it. */
+  output?: string;
+  /** After the ✓, then a highlighted value. */
+  result?: string;
+  resultValue?: string;
+  /** Second command, typed out. Default: pnpm start. */
+  command2?: string;
+  /** After the ▸, then a highlighted value. Default: ready on <domain>. */
+  status?: string;
+  statusValue?: string;
+}
 export interface Project {
   id: string;
   title: string;
@@ -80,6 +97,8 @@ export interface Project {
   /** Illustrated first slide, shown until you set `image`. */
   layout: ProjectLayout;
   image?: string;
+  /** Terminal illustration text (layout 'terminal'). */
+  term?: TermLines;
   /** Square app icon. Falls back to the first letter. */
   logo?: string;
   /** Gallery slides. The first uses the illustration or `image`. */

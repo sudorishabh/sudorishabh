@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Project } from '@/content/portfolio';
+import type { Project, TermLines } from '@/content/portfolio';
 import { reducedMotion } from '@/lib/utils';
 
 /*
@@ -129,11 +129,23 @@ function Dashboard({ i, tint, tintSoft, mix }: PreviewProps) {
   );
 }
 
+const termLines = (p: Project): Required<TermLines> => ({
+  cwd: `~/${p.id}`,
+  command: 'pnpm install',
+  output: '↳ resolving dependencies',
+  result: 'build complete',
+  resultValue: '',
+  command2: 'pnpm start',
+  status: 'ready on',
+  statusValue: p.domain,
+  ...p.term,
+});
+
 function Terminal({ p, tint }: PreviewProps) {
-  const cwd = `~/${p.id}`;
+  const t = termLines(p);
   const prompt = (
     <>
-      <span style={{ color: tint }}>{cwd}</span> <span className='text-fg-subtle'>$</span>{' '}
+      <span style={{ color: tint }}>{t.cwd}</span> <span className='text-fg-subtle'>$</span>{' '}
     </>
   );
   return (
@@ -145,21 +157,21 @@ function Terminal({ p, tint }: PreviewProps) {
         <span
           data-live='cmd'
           data-i='0'
-          data-n='12'
+          data-n={Math.max(t.command.length, 1)}
           className='inline-block text-fg'>
-          pnpm install
+          {t.command}
         </span>
       </span>
       <span
         data-live='line'
         data-i='1'
-        className='text-fg-subtle'>
-        {'  ↳ resolving dependencies'}
+        className='pl-3 text-fg-subtle'>
+        {t.output}
       </span>
       <span
         data-live='line'
         data-i='2'>
-        <span style={{ color: tint }}>✓</span> build complete
+        <span style={{ color: tint }}>✓</span> {t.result} <span className='text-fg'>{t.resultValue}</span>
       </span>
       <span
         data-live='line'
@@ -169,15 +181,15 @@ function Terminal({ p, tint }: PreviewProps) {
         <span
           data-live='cmd'
           data-i='3'
-          data-n='10'
+          data-n={Math.max(t.command2.length, 1)}
           className='inline-block text-fg'>
-          pnpm start
+          {t.command2}
         </span>
       </span>
       <span
         data-live='line'
         data-i='4'>
-        <span style={{ color: tint }}>▸</span> ready on <span className='text-fg'>{p.domain}</span>
+        <span style={{ color: tint }}>▸</span> {t.status} <span className='text-fg'>{t.statusValue}</span>
       </span>
       <span
         data-live='line'
