@@ -393,6 +393,22 @@ export const DOCS: DocDef[] = [
     },
   },
   {
+    id: 'ask',
+    label: 'Ask',
+    description: 'Suggested questions under “Ask my portfolio”.',
+    file: 'content/data/ask.json',
+    icon: ICONS.ask,
+    root: {
+      kind: 'list',
+      list: {
+        addLabel: 'Add question',
+        itemLabel: (q) => s(q.text) || 'New question',
+        newItem: () => ({ text: '' }),
+        fields: [{ key: 'text', label: 'Question', type: 'text', required: true, unique: true, hint: 'Keep it answerable from what’s on the site.' }],
+      },
+    },
+  },
+  {
     id: 'settings',
     label: 'Settings',
     description: 'Palette, default theme, background and page options.',

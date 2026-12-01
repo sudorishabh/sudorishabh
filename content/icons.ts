@@ -25,6 +25,7 @@ export const ICONS: Record<string, string> = {
   writing: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
   terminal: 'M4 17l6-5-6-5M12 19h8',
   cv: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+  ask: 'M4 5h16v11H10l-5 4v-4H4z',
 };
 
 /**
