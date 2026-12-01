@@ -1,3 +1,5 @@
+import type { MediaFolder } from './media';
+
 /*
   A small schema language for the admin panel. One field list per content
   file drives both the editor UI and the server-side validation, so the two
@@ -30,6 +32,8 @@ export interface TextField extends Base {
   suggest?: (root: unknown) => string[];
   /** Fill in as a slug of this sibling field until edited by hand. */
   slugFrom?: string;
+  /** Image fields: where uploads go. */
+  folder?: MediaFolder;
 }
 
 export interface NumberField extends Base {

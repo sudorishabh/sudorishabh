@@ -5,7 +5,9 @@
 import { createContext, useContext, useId, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/icons';
 import { BLOCK_TYPES, slugify, type Block, type BlocksField, type Errors, type Field, type ListField, type TagsField } from '@/lib/admin/schema';
-import { INPUT, LABEL } from '../ui';
+import { previewUrl, type MediaFolder } from '@/lib/admin/media';
+import { UploadButton } from '../upload-button';
+import { BUTTON_GHOST, INPUT, LABEL } from '../ui';
 
 type Obj = Record<string, unknown>;
 
@@ -160,6 +162,7 @@ function FieldControl({ field, value, onChange, path }: { field: Field; value: u
           htmlFor={id}>
           <ImageInput
             id={id}
+            folder={field.folder ?? ''}
             value={asText(value)}
             onChange={onChange}
             className={cls}
@@ -327,15 +330,15 @@ function FieldControl({ field, value, onChange, path }: { field: Field; value: u
 
 /* ── image path ──────────────────────────────────────────────────────── */
 
-function ImageInput({ id, value, onChange, className }: { id: string; value: string; onChange: (v: string) => void; className: string }) {
+function ImageInput({ id, folder, value, onChange, className }: { id: string; folder: MediaFolder; value: string; onChange: (v: string) => void; className: string }) {
   const [broken, setBroken] = useState<string | null>(null);
   const showPreview = value && broken !== value && /^(?:\/|https:\/\/)/.test(value);
   return (
-    <div className='flex items-center gap-2'>
+    <div className='flex items-start gap-2'>
       <span className='grid size-[38px] flex-none place-items-center overflow-hidden rounded-[10px] border border-line bg-surface-2 text-fg-subtle'>
         {showPreview ? (
           <img
-            src={value}
+            src={previewUrl(value)}
             alt=''
             onError={() => setBroken(value)}
             className='size-full object-cover'
@@ -355,6 +358,11 @@ function ImageInput({ id, value, onChange, className }: { id: string; value: str
         placeholder='/images/…'
         onChange={(e) => onChange(e.target.value)}
         className={className}
+      />
+      <UploadButton
+        folder={folder}
+        onUploaded={onChange}
+        className={`${BUTTON_GHOST} h-[38px] flex-none`}
       />
     </div>
   );

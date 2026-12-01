@@ -12,6 +12,7 @@ import { logout } from '../auth-actions';
 const NAV: NavItem[] = [
   { href: '/admin', label: 'Dashboard', icon: 'M3 12 12 4l9 8M5 10v10h14V10' },
   ...DOCS.map((d) => ({ href: `/admin/${d.id}`, label: d.label, icon: d.icon })),
+  { href: '/admin/media', label: 'Media', icon: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01' },
 ];
 
 const MODE_DOT = { github: 'bg-c3', local: 'bg-c2', none: 'bg-[#e5484d]' } as const;

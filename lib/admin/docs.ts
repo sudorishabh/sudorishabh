@@ -12,7 +12,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const s = (v: unknown) => (typeof v === 'string' ? v : '');
 
 const stackField: Field = { key: 'stack', label: 'Stack', type: 'tags', hint: 'Tools used here. Hovering one in the Stack section names this place.' };
-const logoField: Field = { key: 'logo', label: 'Logo', type: 'image', hint: 'Square image. Falls back to initials.' };
+const logoField: Field = { key: 'logo', label: 'Logo', type: 'image', folder: 'logos', hint: 'Square image. Falls back to initials.' };
 
 const jobs: ListField = {
   key: 'jobs',
@@ -88,7 +88,7 @@ export const DOCS: DocDef[] = [
         { key: 'role', label: 'Role', type: 'text', required: true, half: true },
         { key: 'focusLine', label: 'Focus line', type: 'text', required: true, half: true },
         { key: 'intro', label: 'Intro', type: 'textarea', required: true, hint: 'One or two sentences under your name. Also the site description.' },
-        { key: 'photo', label: 'Portrait', type: 'image', hint: '4:5. Without one, your initials are shown.' },
+        { key: 'photo', label: 'Portrait', type: 'image', folder: '', hint: '4:5. Without one, your initials are shown.' },
         { key: 'matrixText', label: 'Dot-matrix text', type: 'text', keepEmpty: true, hint: 'Drawn in the hero. Empty uses your name.', half: true },
         { key: 'availability', label: 'Availability', type: 'text', half: true, placeholder: 'Available from March' },
         { key: 'location', label: 'Location', type: 'text', required: true, half: true },
@@ -181,8 +181,8 @@ export const DOCS: DocDef[] = [
           { key: 'domain', label: 'Domain shown', type: 'text', required: true, half: true, placeholder: 'example.com' },
           { key: 'tone', label: 'Colour', type: 'tone', half: true },
           { key: 'layout', label: 'Illustration', type: 'select', required: true, half: true, options: ['editor', 'dashboard', 'terminal', 'mobile'], hint: 'Drawn until you set an image.' },
-          { key: 'logo', label: 'App icon', type: 'image', half: true },
-          { key: 'image', label: 'Cover image', type: 'image' },
+          { key: 'logo', label: 'App icon', type: 'image', folder: 'projects', half: true },
+          { key: 'image', label: 'Cover image', type: 'image', folder: 'projects' },
           {
             key: 'shots',
             label: 'Gallery',
@@ -194,7 +194,7 @@ export const DOCS: DocDef[] = [
             newItem: () => ({ caption: '' }),
             fields: [
               { key: 'caption', label: 'Caption', type: 'text', required: true },
-              { key: 'image', label: 'Image', type: 'image' },
+              { key: 'image', label: 'Image', type: 'image', folder: 'projects' },
             ],
           },
         ],
@@ -352,7 +352,7 @@ export const DOCS: DocDef[] = [
           { key: 'date', label: 'Date', type: 'date', required: true, half: true },
           { key: 'id', label: 'ID', type: 'text', required: true, unique: true, pattern: { re: /^[a-z0-9-]+$/, message: 'Lowercase letters, numbers and dashes.' }, half: true },
           // photo / sketch
-          { key: 'src', label: 'Image', type: 'image', required: true, showIf: is('photo', 'sketch') },
+          { key: 'src', label: 'Image', type: 'image', folder: 'scraps', required: true, showIf: is('photo', 'sketch') },
           { key: 'caption', label: 'Caption', type: 'text', half: true, showIf: is('photo', 'sketch') },
           { key: 'place', label: 'Place', type: 'text', half: true, showIf: is('photo', 'sketch') },
           { key: 'ratio', label: 'Aspect ratio', type: 'text', half: true, placeholder: '4/5', pattern: { re: /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/, message: 'Width/height, e.g. 4/5.' }, showIf: is('photo', 'sketch') },
@@ -362,7 +362,7 @@ export const DOCS: DocDef[] = [
           // note / link / music
           { key: 'title', label: 'Title', type: 'text', required: true, showIf: is('note', 'link', 'music') },
           { key: 'artist', label: 'Artist', type: 'text', required: true, half: true, showIf: is('music') },
-          { key: 'art', label: 'Album art', type: 'image', half: true, showIf: is('music') },
+          { key: 'art', label: 'Album art', type: 'image', folder: 'scraps', showIf: is('music') },
           { key: 'url', label: 'Link', type: 'url', required: true, showIf: is('link') },
           { key: 'url', label: 'Listen link', type: 'url', showIf: is('music') },
           { key: 'body', label: 'Body', type: 'lines', required: true, hint: 'Separate paragraphs with a blank line.', showIf: is('note') },

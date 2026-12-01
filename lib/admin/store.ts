@@ -62,7 +62,7 @@ export class StoreError extends Error {
 }
 
 /** Paths the admin may touch. Everything else is refused. */
-const WRITABLE = [/^content\/data\/[a-z-]+\.json$/, /^public\/images\/(?:[a-z0-9-]+\/)*[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g|gif|avif|svg)$/];
+const WRITABLE = [/^content\/data\/[a-z-]+\.json$/, /^public\/images\/(?:[a-z0-9-]+\/)*[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g|gif|avif)$/];
 const LISTABLE = [/^public\/images(?:\/[a-z0-9-]+)*$/];
 
 function assertPath(p: string, rules: RegExp[]) {
@@ -114,6 +114,14 @@ const local = {
     await writeFile(tmp, bytes);
     await rename(tmp, abs(p));
     return { version: blobSha(bytes) };
+  },
+
+  async bytes(p: string): Promise<Buffer | null> {
+    try {
+      return await readFile(abs(p));
+    } catch {
+      return null;
+    }
   },
 
   async list(dir: string): Promise<FileEntry[]> {
@@ -179,6 +187,14 @@ const github = {
     return { version: json.content.sha, commitUrl: json.commit.html_url };
   },
 
+  async bytes(p: string): Promise<Buffer | null> {
+    const cfg = githubConfig();
+    const { res } = await gh(`${contentsPath(p)}?ref=${encodeURIComponent(cfg?.branch ?? '')}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new StoreError('upstream', `GitHub returned ${res.status} reading ${p}.`);
+    return Buffer.from(await res.arrayBuffer());
+  },
+
   async list(dir: string): Promise<FileEntry[]> {
     const cfg = githubConfig();
     const { res } = await gh(`${contentsPath(dir)}?ref=${encodeURIComponent(cfg?.branch ?? '')}`);
@@ -203,6 +219,12 @@ function adapter() {
 export async function readFileText(p: string): Promise<StoredFile | null> {
   assertPath(p, WRITABLE);
   return storageInfo().mode === 'none' ? local.read(p) : adapter().read(p);
+}
+
+/** Raw bytes of a stored file (images), current even before a redeploy. */
+export async function readFileBytes(p: string): Promise<Buffer | null> {
+  assertPath(p, WRITABLE);
+  return storageInfo().mode === 'none' ? local.bytes(p) : adapter().bytes(p);
 }
 
 export async function saveFile(p: string, bytes: Buffer, base: string | null, message: string): Promise<SaveResult> {
