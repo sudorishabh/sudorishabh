@@ -40,7 +40,6 @@ Sections render only when they have content. An empty experience, pinned-repo li
 
 A few features wait for data:
 
-- **Stack timeline** — give every tool a "using since" year and the play/scrub timeline appears.
 - **Contribution heatmap** — loaded live from GitHub on the server and refreshed daily (`GITHUB_TOKEN` switches to the GraphQL API). To pin one by hand, add `"calendar": [{ "date": "2026-03-14", "count": 6 }, …]` to `github.json`.
 - **Screenshots** — set a project's cover image or gallery images (16:10). Until then an illustrated placeholder is drawn: `editor`, `dashboard`, `terminal`, `chat` or `mobile`. A terminal project can set its own commands and output under `term`.
 

@@ -131,7 +131,7 @@ export interface Job {
   role: string;
   company: string;
   current?: boolean;
-  /** Powers the "used at …" readout when hovering a tool in the Stack section. */
+  /** Powers the "used at …" readout when hovering a tool in the hero's stack. */
   stack: string[];
   summary: string;
   logo?: string;

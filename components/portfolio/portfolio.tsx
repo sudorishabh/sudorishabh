@@ -22,7 +22,6 @@ import { Experience } from './experience';
 import { Hero } from './hero';
 import { OpenSource } from './open-source';
 import { Resume } from './resume';
-import { Stack } from './stack';
 import { Work } from './work';
 import { WritingList } from './writing-list';
 
@@ -155,7 +154,6 @@ export function Portfolio({ contributions, askEnabled }: { contributions: Contri
                 goTo={goTo}
               />
             )}
-            {hasSection('skills') && <Stack />}
             {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
             {hasSection('opensource') && <OpenSource />}
             {hasSection('experience') && <Experience />}

@@ -1,5 +1,5 @@
 import { NOTES } from './notes';
-import { achievements, education, experience, github, projects, skills } from './portfolio';
+import { achievements, education, experience, github, projects } from './portfolio';
 
 export interface SectionInfo {
   id: string;
@@ -14,7 +14,6 @@ export interface SectionInfo {
   every one of them at once and the numbering closes up behind it.
 */
 const CANDIDATES: (SectionInfo & { show: boolean })[] = [
-  { id: 'skills', label: 'Stack', tone: 1, show: skills.length > 0 },
   { id: 'work', label: 'Work', tone: 2, show: projects.length > 0 },
   { id: 'opensource', label: 'Open source', tone: 3, show: github.pinned.length > 0 },
   { id: 'experience', label: 'Experience', tone: 4, show: experience.length + education.length + achievements.length > 0 },

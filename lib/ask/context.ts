@@ -41,7 +41,7 @@ function build(): AskEntry[] {
 
   add('profile', 'About', 'top', 'var(--accent)', `${profile.name}, ${profile.role}, based in ${profile.location}`, profile.focusLine, profile.intro);
 
-  if (hasSection('skills'))
+  if (skills.length > 0)
     add(
       'stack',
       'Stack',

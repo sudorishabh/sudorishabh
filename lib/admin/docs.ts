@@ -11,7 +11,7 @@ const YEAR = new Date().getFullYear();
 const today = () => new Date().toISOString().slice(0, 10);
 const s = (v: unknown) => (typeof v === 'string' ? v : '');
 
-const stackField: Field = { key: 'stack', label: 'Stack', type: 'tags', hint: 'Tools used here. Hovering one in the Stack section names this place.' };
+const stackField: Field = { key: 'stack', label: 'Stack', type: 'tags', hint: 'Tools used here. Hovering one in your stack names this place.' };
 const logoField: Field = { key: 'logo', label: 'Logo', type: 'image', folder: 'logos', hint: 'Square image. Falls back to initials.' };
 
 const jobs: ListField = {
@@ -148,7 +148,7 @@ export const DOCS: DocDef[] = [
             newItem: () => ({ name: '' }),
             fields: [
               { key: 'name', label: 'Name', type: 'text', required: true, half: true },
-              { key: 'since', label: 'Using since', type: 'number', min: 1980, max: YEAR, half: true, hint: 'Year. The timeline appears once every tool has one.' },
+              { key: 'since', label: 'Using since', type: 'number', min: 1980, max: YEAR, half: true, hint: 'Year. Shown when hovering the tool.' },
               { key: 'core', label: 'Daily driver', type: 'bool', omitFalse: true },
             ],
           },

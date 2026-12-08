@@ -14,6 +14,7 @@ import { fmtTime, isExternal } from '@/lib/utils';
 import { ArrowUpRight, BrandIcon } from '@/components/icons';
 import { MONO_LABEL } from '@/components/section-header';
 import { DotMatrix, HEAT_LEGEND } from './dot-matrix';
+import { HeroStack } from './hero-stack';
 
 interface HeroLink {
   label: string;
@@ -144,6 +145,7 @@ export function Hero() {
             className={`max-w-[58ch] text-[length:clamp(16.5px,2.2vw,17.5px)] leading-[1.7] text-pretty text-fg-muted ${center ? 'text-center' : 'text-left'}`}>
             {profile.intro}
           </p>
+          <HeroStack center={center} />
           <div className={`flex flex-wrap items-center gap-2 ${center ? 'justify-center' : 'justify-start'}`}>
             <a
               href='#work'
