@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/lib/theme/provider';
 import { isExternal } from '@/lib/utils';
 import './globals.css';
 
-const sans = Mona_Sans({ subsets: ['latin'], variable: '--font-mona-sans', display: 'swap' });
+const sans = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-mona-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'swap' });
 const serif = Instrument_Serif({
   subsets: ['latin'],

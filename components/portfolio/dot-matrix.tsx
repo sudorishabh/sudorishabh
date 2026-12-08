@@ -8,8 +8,8 @@ import { useContrib } from '@/lib/contrib-context';
 import { useTheme } from '@/lib/theme/provider';
 import { reducedMotion } from '@/lib/utils';
 
-/** Largest font size the name is drawn at; smaller screens fit it to the width. */
-const MAX_FONT = 84;
+/** Largest font size the name is drawn at; it is otherwise fitted to the full width. */
+const MAX_FONT = 132;
 
 /** Opacity per activity level when a dot is at rest. */
 const HEAT_ALPHA = [0.28, 0.75, 0.85, 0.93, 1];
@@ -159,8 +159,11 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       const o = off.getContext('2d', { willReadFrequently: true });
       if (!o) return;
       const setFont = (fs: number) => {
-        o.font = `600 ${fs}px ${family}`;
-        (o as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(-fs * 0.045).toFixed(1)}px`;
+        // The expanded width fills the row at a smaller size, so the matrix is shorter.
+        o.font = `600 expanded ${fs}px ${family}`;
+        if (!o.font.includes(`${fs}px`)) o.font = `600 ${fs}px ${family}`;
+        if ('fontStretch' in o) o.fontStretch = 'expanded';
+        (o as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(-fs * 0.03).toFixed(1)}px`;
       };
       setFont(100);
       const fs = Math.max(34, Math.min(MAX_FONT, Math.floor((100 * (w - pad * 2)) / o.measureText(text).width)));
@@ -327,7 +330,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       className='relative -mx-5 -my-6 cursor-crosshair touch-pan-y'>
       <canvas
         ref={canvasRef}
-        className='block h-[130px] w-full'
+        className='block h-[150px] w-full'
       />
     </div>
   );
