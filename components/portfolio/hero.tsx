@@ -3,15 +3,12 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import { github, profile, socials } from '@/content/portfolio';
-import { BRAND } from '@/content/icons';
 import { site } from '@/lib/config';
 import { matrixCaption } from '@/lib/contrib';
 import { useContrib } from '@/lib/contrib-context';
 import { useNow } from '@/lib/hooks';
-import { socialColor } from '@/lib/logos';
-import { useTheme } from '@/lib/theme/provider';
 import { fmtTime, isExternal } from '@/lib/utils';
-import { ArrowUpRight, BrandIcon } from '@/components/icons';
+import { ArrowUpRight } from '@/components/icons';
 import { MONO_LABEL } from '@/components/section-header';
 import { DotMatrix, HEAT_LEGEND } from './dot-matrix';
 import { HeroStack } from './hero-stack';
@@ -19,19 +16,17 @@ import { HeroStack } from './hero-stack';
 interface HeroLink {
   label: string;
   href: string;
-  icon: string;
   external: boolean;
 }
 
 export function Hero() {
   const readRef = useRef<HTMLParagraphElement>(null);
-  const { dark } = useTheme();
   const contrib = useContrib();
   const now = useNow();
   const center = site.heroAlign === 'center';
   const links: HeroLink[] = [
-    ...socials.filter((s) => s.label === 'GitHub' || s.label === 'LinkedIn').map((s) => ({ ...s, external: true })),
-    ...(profile.resumeUrl ? [{ label: 'Résumé', href: profile.resumeUrl, icon: BRAND.resume, external: isExternal(profile.resumeUrl) }] : []),
+    ...socials.filter((s) => s.label === 'GitHub' || s.label === 'LinkedIn').map((s) => ({ label: s.label, href: s.href, external: true })),
+    ...(profile.resumeUrl ? [{ label: 'Résumé', href: profile.resumeUrl, external: isExternal(profile.resumeUrl) }] : []),
   ];
 
   return (
@@ -87,11 +82,11 @@ export function Hero() {
           <div
             role='img'
             aria-label={`Portrait of ${profile.name}`}
-            className='relative aspect-[4/5] w-[72px] flex-none overflow-hidden rounded-[14px] border border-line-strong shadow-[var(--shadow)]'
+            className='relative aspect-square w-[76px] flex-none overflow-hidden rounded-full border border-line-strong shadow-[var(--shadow)]'
             style={{ background: 'radial-gradient(100% 100% at 20% 0%,var(--accent-soft),transparent 70%),var(--surface)' }}>
             <span
               aria-hidden='true'
-              className='absolute inset-0 grid place-items-center font-serif text-[22px] text-fg-subtle italic'>
+              className='absolute inset-0 grid place-items-center font-serif text-[24px] text-fg-subtle italic'>
               {profile.initials}
             </span>
             {profile.photo && (
@@ -99,7 +94,7 @@ export function Hero() {
                 src={profile.photo}
                 alt=''
                 fill
-                sizes='72px'
+                sizes='76px'
                 priority
                 className='object-cover'
               />
@@ -111,11 +106,19 @@ export function Hero() {
               className='sr-only'>
               {profile.name} — {profile.role}
             </h1>
-            <p className='text-[16px] font-medium tracking-[-0.02em] text-fg'>{profile.role}</p>
+            <p className='text-[17px] font-semibold tracking-[-0.02em] text-fg'>{profile.role}</p>
             <p className='text-[14px] text-pretty text-fg-muted'>{profile.focusLine}</p>
-            <p className={`flex flex-wrap gap-x-3.5 gap-y-1 ${MONO_LABEL} text-fg-subtle ${center ? 'justify-center' : ''}`}>
+            <p className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 ${MONO_LABEL} text-fg-subtle ${center ? 'justify-center' : ''}`}>
               <span>{profile.location}</span>
-              {now && <span>{fmtTime(now, profile.timezone, profile.tzLabel)}</span>}
+              {now && (
+                <>
+                  <span
+                    aria-hidden='true'
+                    className='size-[3px] rounded-full bg-fg-subtle'
+                  />
+                  <span>{fmtTime(now, profile.timezone, profile.tzLabel)}</span>
+                </>
+              )}
             </p>
           </div>
           <ul
@@ -128,13 +131,9 @@ export function Hero() {
                   target={s.external ? '_blank' : undefined}
                   rel={s.external ? 'noopener noreferrer' : undefined}
                   aria-label={s.external ? `${s.label} (opens in a new tab)` : s.href === '#cv' ? 'View printable résumé' : s.label}
-                  className='inline-flex items-center gap-[7px] text-[13.5px] text-fg-muted transition-colors duration-200 hover:text-fg'>
-                  <BrandIcon
-                    d={s.icon}
-                    color={socialColor(s.label, dark)}
-                    className='flex-none'
-                  />
+                  className='group inline-flex items-center gap-1 text-[13.5px] text-fg-muted transition-colors duration-200 hover:text-fg'>
                   {s.label}
+                  <ArrowUpRight className='flex-none transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px' />
                 </a>
               </li>
             ))}
@@ -142,11 +141,11 @@ export function Hero() {
         </div>
         <div className={`flex min-w-0 flex-col gap-[22px] ${center ? 'items-center' : 'items-start'}`}>
           <p
-            className={`max-w-[58ch] text-[length:clamp(16.5px,2.2vw,17.5px)] leading-[1.7] text-pretty text-fg-muted ${center ? 'text-center' : 'text-left'}`}>
+            className={`w-full text-[length:clamp(16.5px,2.2vw,17.5px)] leading-[1.7] text-pretty text-fg-muted ${center ? 'text-center' : 'text-left'}`}>
             {profile.intro}
           </p>
           <HeroStack center={center} />
-          <div className={`flex flex-wrap items-center gap-2 ${center ? 'justify-center' : 'justify-start'}`}>
+          <div className='mt-1 flex w-full flex-wrap items-center justify-center gap-2'>
             <a
               href='#work'
               className='inline-flex h-[38px] items-center gap-[7px] rounded-full bg-accent pr-[15px] pl-[17px] text-[13.5px] font-medium text-on-accent shadow-[0_10px_24px_-12px_var(--accent)] transition-opacity duration-200 hover:text-on-accent hover:opacity-88'>
