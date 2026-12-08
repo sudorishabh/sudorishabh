@@ -1,5 +1,120 @@
 [
   {
+    "id": "supportpilot",
+    "title": "SupportPilot",
+    "year": "2026",
+    "kind": "AI agent",
+    "description": "A support agent that reads the help centre and past tickets, drafts replies with cited sources and hands off to a human when it is unsure. Every prompt change runs through an eval suite in CI before it ships.",
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "Claude API",
+      "pgvector",
+      "PostgreSQL"
+    ],
+    "domain": "supportpilot.example.com",
+    "tone": 4,
+    "layout": "chat",
+    "shots": [
+      {
+        "caption": "Agent reply with cited sources"
+      },
+      {
+        "caption": "Eval diff on a pull request"
+      },
+      {
+        "caption": "Human hand-off queue"
+      }
+    ]
+  },
+  {
+    "id": "docsearch",
+    "title": "DocSearch RAG",
+    "year": "2025",
+    "kind": "Retrieval pipeline",
+    "description": "Hybrid keyword and vector search over 40k internal documents, with re-ranking, per-team permissions and an answer box that quotes its sources. Median answer in 1.8 s.",
+    "tech": [
+      "Python",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Docker"
+    ],
+    "domain": "docsearch.example.com",
+    "tone": 3,
+    "layout": "terminal",
+    "term": {
+      "command": "ragline ingest ./docs --chunk 800",
+      "output": "embedding 40,212 chunks · 6 workers",
+      "result": "indexed",
+      "resultValue": "40,212 chunks",
+      "command2": "ragline serve",
+      "status": "ready on",
+      "statusValue": ":8080"
+    },
+    "shots": [
+      {
+        "caption": "Ingest pipeline"
+      },
+      {
+        "caption": "Answer with quoted sources"
+      }
+    ]
+  },
+  {
+    "id": "ledgerline",
+    "title": "Ledgerline Dashboard",
+    "year": "2024",
+    "kind": "SaaS dashboard",
+    "description": "The invoicing and reporting dashboard for a B2B fintech: a virtualised data grid with optimistic edits, streamed CSV exports and reports served from materialised views.",
+    "tech": [
+      "React",
+      "Next.js",
+      "tRPC",
+      "PostgreSQL",
+      "Prisma"
+    ],
+    "domain": "app.ledgerline.example.com",
+    "tone": 1,
+    "layout": "dashboard",
+    "shots": [
+      {
+        "caption": "Invoices overview"
+      },
+      {
+        "caption": "Revenue report"
+      },
+      {
+        "caption": "Bulk edit with rollback"
+      }
+    ]
+  },
+  {
+    "id": "pairpad",
+    "title": "PairPad",
+    "year": "2023",
+    "kind": "Realtime editor",
+    "description": "A collaborative code scratchpad with CRDT syncing, live cursors and an inline AI assistant that explains or refactors the selection.",
+    "tech": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "WebSockets",
+      "Redis"
+    ],
+    "domain": "pairpad.example.com",
+    "tone": 5,
+    "layout": "editor",
+    "shots": [
+      {
+        "caption": "Two cursors, one file"
+      },
+      {
+        "caption": "Explain this selection"
+      }
+    ]
+  },
+  {
     "id": "sudorishabh",
     "title": "sudorishabh.com",
     "year": "2026",

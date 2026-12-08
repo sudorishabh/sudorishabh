@@ -15,7 +15,73 @@
     {
       "name": "Craft",
       "tone": 5
+    },
+    {
+      "name": "AI",
+      "tone": 4
     }
   ],
-  "notes": []
+  "notes": [
+    {
+      "slug": "evals-before-vibes",
+      "title": "Evals before vibes",
+      "date": "2026-11-18",
+      "read": 6,
+      "tag": "AI",
+      "excerpt": "Every prompt change is a deploy. Treat it like one: a golden set, a rubric and a diff in CI.",
+      "body": [
+        ["p", "The first LLM feature I shipped worked beautifully in the demo and quietly got worse every week after. Nobody changed the code. We changed the prompt, twice, and the model behind it once."],
+        ["h", "Start with twenty examples"],
+        ["p", "You do not need a benchmark. Pull twenty real inputs from logs, write the answer you wish you had got, and keep them in the repo next to the prompt."],
+        ["list", ["Five easy cases that must never break", "Ten typical cases", "Five ugly ones: empty input, wrong language, prompt injection"]],
+        ["h", "Grade with a rubric, not a string match"],
+        ["p", "Ask a model to score each answer against two or three yes/no questions. Is it grounded in the sources? Does it answer the question asked? Keep the rubric boring."],
+        ["code", "ts", "const score = await grade(answer, {\n  grounded: 'Every claim is supported by a cited source',\n  onTopic: 'It answers the question that was asked',\n});"],
+        ["quote", "If you cannot say what got worse, you cannot say what got better."],
+        ["p", "Run it on every pull request that touches a prompt, a model id or the retrieval code, and post the diff as a comment. That is the whole trick."]
+      ]
+    },
+    {
+      "slug": "streaming-llm-responses-in-nextjs",
+      "title": "Streaming LLM responses in Next.js without the jank",
+      "date": "2026-10-02",
+      "read": 5,
+      "tag": "Engineering",
+      "excerpt": "Token streams are easy to start and hard to make feel calm. A few patterns that fix the jitter.",
+      "body": [
+        ["p", "Streaming makes a slow answer feel fast, but naive rendering re-parses the whole markdown string on every token and the layout jumps around."],
+        ["h", "Buffer to the frame"],
+        ["p", "Collect tokens in a ref and flush them once per `requestAnimationFrame`. You render sixty times a second at most, not four hundred."],
+        ["h", "Reserve the space"],
+        ["p", "Give the answer container a `min-height` while it streams so the page below does not shove itself down line by line."],
+        ["list", ["Parse markdown incrementally, closing open fences", "Disable smooth scroll while streaming", "Show sources only once they are final"]]
+      ]
+    },
+    {
+      "slug": "postgres-query-plans-for-frontend-devs",
+      "title": "Reading Postgres query plans as a frontend developer",
+      "date": "2026-08-21",
+      "read": 7,
+      "tag": "Performance",
+      "excerpt": "The slow page was never React. Learning to read EXPLAIN ANALYZE took our worst dashboard from 6 s to 400 ms.",
+      "body": [
+        ["p", "I spent a week memoising components on a dashboard that took six seconds to load. The profiler said React was idle for most of it. It was waiting on one query."],
+        ["code", "sql", "EXPLAIN (ANALYZE, BUFFERS)\nSELECT * FROM invoices\nWHERE org_id = $1\nORDER BY created_at DESC\nLIMIT 50;"],
+        ["p", "Look for the node with the biggest actual time, then ask whether it reads far more rows than it returns. Ours scanned two million rows to return fifty."],
+        ["p", "A composite index on `(org_id, created_at DESC)` fixed it. No component changed."]
+      ]
+    },
+    {
+      "slug": "small-tools-good-defaults",
+      "title": "Small tools, good defaults",
+      "date": "2026-06-10",
+      "read": 3,
+      "tag": "Craft",
+      "excerpt": "The internal tools people love are the ones that do one thing and never ask a question they could answer themselves.",
+      "body": [
+        ["p", "Every option you add is a question you are asking the user. Most of the time you already know the answer."],
+        ["p", "Pick the default that is right nine times out of ten, make the tenth case possible, and stop there."]
+      ]
+    }
+  ]
 }

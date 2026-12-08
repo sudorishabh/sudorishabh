@@ -1,5 +1,76 @@
 {
-  "jobs": [],
-  "education": [],
-  "achievements": []
+  "jobs": [
+    {
+      "period": "2024 — now",
+      "role": "AI Engineer",
+      "company": "Northwind Labs",
+      "current": true,
+      "stack": [
+        "TypeScript",
+        "Python",
+        "Claude API",
+        "Vercel AI SDK",
+        "pgvector",
+        "Next.js"
+      ],
+      "summary": "Lead the applied AI team shipping retrieval-augmented assistants into a B2B support product. Built the evaluation harness that gates every prompt and model change, cutting answer regressions to near zero and resolving 38% of tickets without a human."
+    },
+    {
+      "period": "2022 — 2024",
+      "role": "Full-stack Engineer",
+      "company": "Ledgerline",
+      "stack": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "tRPC",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "summary": "Owned the invoicing dashboard end to end, from the React data grid to the Postgres query plans. Moved reporting to materialised views and streamed exports, taking the slowest page from 6 s to 400 ms."
+    },
+    {
+      "period": "2021 — 2022",
+      "role": "Frontend Developer",
+      "company": "Pixelyard Studio",
+      "stack": [
+        "JavaScript",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "summary": "Built marketing sites and interactive product tours for early-stage startups. Set up the shared component library and visual regression tests the studio still ships with."
+    }
+  ],
+  "education": [
+    {
+      "period": "2017 — 2021",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "school": "Example Institute of Technology",
+      "short": "B.Tech CSE",
+      "stack": [
+        "Python",
+        "SQL",
+        "JavaScript"
+      ],
+      "note": "Final-year project: a semantic search engine over lecture transcripts."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "AWS Certified Developer — Associate",
+      "issuer": "Amazon Web Services",
+      "year": "2023"
+    },
+    {
+      "title": "Talk: Evals before vibes — shipping LLM features safely",
+      "issuer": "JSConf India",
+      "year": "2025"
+    },
+    {
+      "title": "Winner, GenAI Hackathon",
+      "issuer": "Example Dev Community",
+      "year": "2024"
+    }
+  ]
 }
