@@ -8,6 +8,9 @@ import { useContrib } from '@/lib/contrib-context';
 import { useTheme } from '@/lib/theme/provider';
 import { reducedMotion } from '@/lib/utils';
 
+/** Largest font size the name is drawn at; smaller screens fit it to the width. */
+const MAX_FONT = 84;
+
 /** Opacity per activity level when a dot is at rest. */
 const HEAT_ALPHA = [0.28, 0.75, 0.85, 0.93, 1];
 
@@ -160,14 +163,15 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
         (o as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(-fs * 0.045).toFixed(1)}px`;
       };
       setFont(100);
-      const fs = Math.max(34, Math.min(132, Math.floor((100 * (w - pad * 2)) / o.measureText(text).width)));
+      const fs = Math.max(34, Math.min(MAX_FONT, Math.floor((100 * (w - pad * 2)) / o.measureText(text).width)));
       const step = Math.max(3, Math.round(fs / 21));
       const tmpH = Math.ceil(fs * 1.5);
       off.width = w;
       off.height = tmpH;
       setFont(fs);
       o.fillStyle = '#000';
-      o.fillText(text, pad, Math.round(fs * 1.1));
+      const left = site.heroAlign === 'center' ? Math.max(pad, Math.round((w - o.measureText(text).width) / 2)) : pad;
+      o.fillText(text, left, Math.round(fs * 1.1));
       const img = o.getImageData(0, 0, w, tmpH).data;
       const pts: number[] = [];
       let minY = 1e9;
@@ -320,10 +324,10 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       onPointerMove={(e) => api.current?.move(e)}
       onPointerLeave={() => api.current?.leave()}
       onPointerDown={(e) => api.current?.burst(e)}
-      className='relative -mx-5 cursor-crosshair touch-pan-y'>
+      className='relative -mx-5 -my-6 cursor-crosshair touch-pan-y'>
       <canvas
         ref={canvasRef}
-        className='block h-[120px] w-full'
+        className='block h-[130px] w-full'
       />
     </div>
   );
