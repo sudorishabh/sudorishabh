@@ -29,7 +29,6 @@ Edit everything in the admin panel at `/admin` (below), or by hand in the JSON f
 | `content/data/projects.json` | Work: projects, links, galleries |
 | `content/data/experience.json` | Jobs, education, certifications and talks |
 | `content/data/github.json` | GitHub account, pinned repositories, language mix |
-| `content/data/now.json` | The "Now" panel (`null` hides it) |
 | `content/data/notes.json` | Writing notes and topic colours |
 | `content/data/scraps.json` | The scraps wall |
 | `content/data/ask.json` | Suggested questions under "Ask my portfolio" |
@@ -37,7 +36,7 @@ Edit everything in the admin panel at `/admin` (below), or by hand in the JSON f
 
 `content/portfolio.ts`, `notes.ts`, `scraps.ts` and `lib/config.ts` type this data and derive what components read. `content/icons.ts` holds brand glyphs and the tech → logo/colour registry.
 
-Sections render only when they have content. An empty experience, pinned-repo list, "Now", notes or scraps hides the matching section, its dock entry, its command-menu items and its links, and the section numbering closes up. Fill one in and it appears.
+Sections render only when they have content. An empty experience, pinned-repo list, notes or scraps hides the matching section, its dock entry, its command-menu items and its links, and the section numbering closes up. Fill one in and it appears.
 
 A few features wait for data:
 

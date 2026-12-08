@@ -1,4 +1,4 @@
-import { achievements, contactNote, education, experience, github, now, profile, projects, skills } from '@/content/portfolio';
+import { achievements, contactNote, education, experience, github, profile, projects, skills } from '@/content/portfolio';
 import { latestNotes } from '@/content/notes';
 import { hasSection } from '@/content/sections';
 
@@ -40,8 +40,6 @@ function build(): AskEntry[] {
   };
 
   add('profile', 'About', 'top', 'var(--accent)', `${profile.name}, ${profile.role}, based in ${profile.location}`, profile.focusLine, profile.intro);
-
-  if (now?.items.length) add('now', 'Now', 'now', 'var(--accent)', `Updated ${now.updated}`, ...now.items.map((n) => `${n.label}: ${n.text}`));
 
   if (hasSection('skills'))
     add(

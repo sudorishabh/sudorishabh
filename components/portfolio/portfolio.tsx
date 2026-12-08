@@ -20,7 +20,6 @@ import { Contact } from './contact';
 import { Dock } from './dock';
 import { Experience } from './experience';
 import { Hero } from './hero';
-import { NowSection } from './now';
 import { OpenSource } from './open-source';
 import { Resume } from './resume';
 import { Stack } from './stack';
@@ -156,7 +155,6 @@ export function Portfolio({ contributions, askEnabled }: { contributions: Contri
                 goTo={goTo}
               />
             )}
-            <NowSection />
             {hasSection('skills') && <Stack />}
             {hasSection('work') && <Work onGalleryChange={onGalleryChange} />}
             {hasSection('opensource') && <OpenSource />}

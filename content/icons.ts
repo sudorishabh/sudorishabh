@@ -14,7 +14,6 @@ export const BRAND = {
 export const ICONS: Record<string, string> = {
   skills: 'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5',
   work: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  activity: 'M3 12h4l3-8 4 16 3-8h4',
   experience: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
   contact: 'M4 6h16v12H4zM4 7l8 6 8-6',
   copy: 'M9 9h11v11H9zM5 15V4h11',

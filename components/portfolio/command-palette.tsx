@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { latestNotes, noteHref } from '@/content/notes';
-import { github, now, profile, projects, skills, socials } from '@/content/portfolio';
+import { github, profile, projects, skills, socials } from '@/content/portfolio';
 import { SCRAPS } from '@/content/scraps';
 import { SECTIONS } from '@/content/sections';
 import { ICONS } from '@/content/icons';
@@ -43,10 +43,10 @@ export interface PaletteActions {
 }
 
 const FIRST = profile.name.split(' ')[0].toLowerCase();
-const termSections = () => [...(now ? ['now'] : []), ...SECTIONS.map((s) => s.id)];
+const termSections = () => SECTIONS.map((s) => s.id);
 
 function termCommands(cv: boolean, ask: boolean): string[] {
-  return ['help', ...(ask ? ['ask'] : []), 'whoami', 'ls', 'cd', 'cat', 'open', 'now', 'stack', 'repos', 'notes', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
+  return ['help', ...(ask ? ['ask'] : []), 'whoami', 'ls', 'cd', 'cat', 'open', 'stack', 'repos', 'notes', ...(cv ? ['cv'] : []), 'email', 'theme', 'date', 'clear', 'exit'];
 }
 
 function termHelp(cv: boolean, ask: boolean): [string, string][] {
@@ -57,7 +57,6 @@ function termHelp(cv: boolean, ask: boolean): [string, string][] {
     ['cd <section>', 'jump to a section'],
     ['cat <project>', 'project details'],
     ['open <name>', 'open a project or profile'],
-    ['now', 'what I’m up to'],
     ['stack', 'tools by category'],
     ['repos', 'pinned repositories'],
     ['notes', 'latest writing'],
@@ -140,7 +139,6 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
     SECTIONS.forEach((s) =>
       commands.push({ group: 'Sections', label: s.label, hint: '', icon: ICONS[s.id], tone: `var(--c${s.tone})`, moves: true, run: () => actions.goTo(s.id) }),
     );
-    if (now) commands.push({ group: 'Sections', label: 'Now', hint: '', icon: ICONS.activity, moves: true, run: () => actions.goTo('now') });
     projects.forEach((p) =>
       commands.push({
         group: 'Projects',
@@ -343,12 +341,6 @@ export function CommandPalette({ mode, onClose, actions }: Props) {
         }
         break;
       }
-      case 'now':
-        if (now) {
-          now.items.forEach((n) => o(n.text, null, n.label.toLowerCase()));
-          o('updated ' + fmtDate(now.updated), sub);
-        } else o('nothing posted yet — check back soon', sub);
-        break;
       case 'stack':
         skills.forEach((c) => o(c.items.map((i) => i.name).join(', '), null, c.category.toLowerCase().split(' ')[0]));
         break;

@@ -4,14 +4,13 @@
  * This module types that data and derives what the components read.
  *
  * Sections render only when they have something to show: an empty
- * `experience`, `github.pinned` or `now` hides that section, its dock entry
+ * `experience` or `github.pinned` hides that section, its dock entry
  * and its command-menu items. Fill them in and they appear.
  *
  * Images: put files in /public/images and reference them as '/images/name.webp'.
  */
 import experienceData from "./data/experience.json";
 import githubData from "./data/github.json";
-import nowData from "./data/now.json";
 import profileData from "./data/profile.json";
 import projectsData from "./data/projects.json";
 import skillsData from "./data/skills.json";
@@ -151,17 +150,6 @@ export interface Achievement {
   issuer: string;
   year: string;
 }
-export interface NowItem {
-  label: string;
-  text: string;
-}
-
-export interface NowData {
-  /** YYYY-MM-DD */
-  updated: string;
-  items: NowItem[];
-}
-
 const { contactNote: note, ...profileFields } = profileData;
 
 export const profile: Profile = profileFields;
@@ -188,8 +176,5 @@ export const experience: Job[] = experienceData.jobs as Job[];
 export const education: School[] = experienceData.education as School[];
 
 export const achievements: Achievement[] = experienceData.achievements as Achievement[];
-
-/** What you're doing right now. null hides the panel. */
-export const now: NowData | null = nowData as NowData | null;
 
 export const contactNote: string = note;

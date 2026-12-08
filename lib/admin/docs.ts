@@ -277,33 +277,6 @@ export const DOCS: DocDef[] = [
     },
   },
   {
-    id: 'now',
-    label: 'Now',
-    description: 'What you’re up to at the moment.',
-    file: 'content/data/now.json',
-    icon: ICONS.activity,
-    root: {
-      kind: 'object',
-      nullable: { onLabel: 'Show the Now panel', offLabel: 'Hide the Now panel', empty: () => ({ updated: today(), items: [] }) },
-      fields: [
-        { key: 'updated', label: 'Last updated', type: 'date', required: true, half: true },
-        {
-          key: 'items',
-          label: 'Items',
-          type: 'list',
-          addLabel: 'Add item',
-          itemLabel: (i) => s(i.label) || 'New item',
-          itemMeta: (i) => s(i.text),
-          newItem: () => ({ label: '', text: '' }),
-          fields: [
-            { key: 'label', label: 'Label', type: 'text', required: true, placeholder: 'Building' },
-            { key: 'text', label: 'Text', type: 'textarea', required: true },
-          ],
-        },
-      ],
-    },
-  },
-  {
     id: 'notes',
     label: 'Writing',
     description: 'Notes published at /writing. The latest four also appear on the portfolio.',
