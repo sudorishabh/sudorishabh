@@ -1,28 +1,18 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+  /* The admin reads content/data from disk; make sure serverless bundles carry it. */
+  outputFileTracingIncludes: {
+    '/admin/**': ['./content/data/**'],
   },
-
-  /*
-    The site is a single page served at /about. A config-level redirect sends
-    the bare domain there as a real HTTP 307, before any React renders --
-    `redirect()` inside a statically prerendered app/page.tsx only produced an
-    empty shell that never navigated.
-
-    Flip `permanent` to true once the structure has settled; a 308 gets cached
-    hard by browsers, which is painful to undo.
-  */
-  // async redirects() {
-  //   return [
-  //     {
-  //       source: "/",
-  //       destination: "/about",
-  //       permanent: false,
-  //     },
-  //   ];
-  // },
+  /* Image uploads from the admin go through a server action. */
+  experimental: {
+    serverActions: { bodySizeLimit: '5mb' },
+  },
+  /* The previous site lived at /about; keep old links and bookmarks working. */
+  async redirects() {
+    return [{ source: '/about', destination: '/', permanent: true }];
+  },
 };
 
 export default nextConfig;

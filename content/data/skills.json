@@ -1,0 +1,104 @@
+[
+  {
+    "category": "Interfaces",
+    "items": [
+      {
+        "name": "TypeScript",
+        "since": 2020,
+        "core": true
+      },
+      {
+        "name": "React",
+        "since": 2020,
+        "core": true
+      },
+      {
+        "name": "Next.js",
+        "since": 2021,
+        "core": true
+      },
+      {
+        "name": "Tailwind CSS",
+        "since": 2021
+      },
+      {
+        "name": "Framer Motion",
+        "since": 2022
+      }
+    ]
+  },
+  {
+    "category": "Systems",
+    "items": [
+      {
+        "name": "Node.js",
+        "since": 2019,
+        "core": true
+      },
+      {
+        "name": "PostgreSQL",
+        "since": 2020
+      },
+      {
+        "name": "Prisma",
+        "since": 2022
+      },
+      {
+        "name": "tRPC",
+        "since": 2022
+      },
+      {
+        "name": "Redis",
+        "since": 2022
+      }
+    ]
+  },
+  {
+    "category": "AI",
+    "items": [
+      {
+        "name": "Python",
+        "since": 2018,
+        "core": true
+      },
+      {
+        "name": "Claude API",
+        "since": 2023,
+        "core": true
+      },
+      {
+        "name": "Vercel AI SDK",
+        "since": 2023
+      },
+      {
+        "name": "pgvector",
+        "since": 2023
+      },
+      {
+        "name": "LangGraph",
+        "since": 2024
+      }
+    ]
+  },
+  {
+    "category": "Shipping",
+    "items": [
+      {
+        "name": "Docker",
+        "since": 2021
+      },
+      {
+        "name": "AWS",
+        "since": 2022
+      },
+      {
+        "name": "Vercel",
+        "since": 2021
+      },
+      {
+        "name": "GitHub Actions",
+        "since": 2022
+      }
+    ]
+  }
+]

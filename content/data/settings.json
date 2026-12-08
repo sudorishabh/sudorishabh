@@ -1,0 +1,18 @@
+{
+  "palette": "spectrum",
+  "defaultTheme": "dark",
+  "surface": "neutral",
+  "background": "aurora",
+  "logos": "brand",
+  "heroAlign": "left",
+  "scrollReveal": true,
+  "writing": {
+    "showExcerpts": true,
+    "groupByYear": true,
+    "readerSize": "regular"
+  },
+  "scraps": {
+    "layout": "wall",
+    "tilt": 2.5
+  }
+}

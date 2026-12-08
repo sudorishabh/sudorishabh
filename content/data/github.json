@@ -1,0 +1,58 @@
+{
+  "username": "sudorishabh",
+  "url": "https://github.com/sudorishabh",
+  "repos": 42,
+  "prsMerged": 318,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "pct": 58
+    },
+    {
+      "name": "Python",
+      "pct": 22
+    },
+    {
+      "name": "JavaScript",
+      "pct": 11
+    },
+    {
+      "name": "SQL",
+      "pct": 6
+    },
+    {
+      "name": "CSS",
+      "pct": 3
+    }
+  ],
+  "pinned": [
+    {
+      "name": "evalkit",
+      "desc": "Tiny TypeScript harness for LLM evals: golden sets, model-graded rubrics and CI diff reports.",
+      "lang": "TypeScript",
+      "stars": 412,
+      "forks": 37
+    },
+    {
+      "name": "ragline",
+      "desc": "Retrieval pipeline for Postgres + pgvector with hybrid search, re-ranking and source citations.",
+      "lang": "Python",
+      "stars": 268,
+      "forks": 24
+    },
+    {
+      "name": "trpc-stream",
+      "desc": "Stream LLM tokens through tRPC subscriptions with typed partial results and backpressure.",
+      "lang": "TypeScript",
+      "stars": 155,
+      "forks": 11
+    },
+    {
+      "name": "use-optimistic-table",
+      "desc": "React hook for optimistic edits in large data grids, with rollback and conflict merging.",
+      "lang": "TypeScript",
+      "stars": 97,
+      "forks": 8
+    }
+  ]
+}
