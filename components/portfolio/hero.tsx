@@ -145,30 +145,6 @@ export function Hero() {
             {profile.intro}
           </p>
           <HeroStack center={center} />
-          <div className='mt-1 flex w-full flex-wrap items-center justify-center gap-2'>
-            <a
-              href='#work'
-              className='inline-flex h-[38px] items-center gap-[7px] rounded-full bg-accent pr-[15px] pl-[17px] text-[13.5px] font-medium text-on-accent shadow-[0_10px_24px_-12px_var(--accent)] transition-opacity duration-200 hover:text-on-accent hover:opacity-88'>
-              View work
-              <svg
-                width='13'
-                height='13'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='1.9'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                aria-hidden='true'>
-                <path d='M12 5v14M6 13l6 6 6-6' />
-              </svg>
-            </a>
-            <a
-              href='#contact'
-              className='inline-flex h-[38px] items-center rounded-full border border-line-strong px-[17px] text-[13.5px] font-medium text-fg transition-colors duration-200 hover:border-fg-subtle hover:bg-surface-2'>
-              Get in touch
-            </a>
-          </div>
         </div>
       </div>
     </section>
