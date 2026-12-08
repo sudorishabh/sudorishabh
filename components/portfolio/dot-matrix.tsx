@@ -8,6 +8,9 @@ import { useContrib } from '@/lib/contrib-context';
 import { useTheme } from '@/lib/theme/provider';
 import { reducedMotion } from '@/lib/utils';
 
+/** Vertical scale of the lettering: below 1 keeps the full width but makes the matrix shorter. */
+const SQUASH = 0.78;
+
 /** Opacity per activity level when a dot is at rest. */
 const HEAT_ALPHA = [0.28, 0.75, 0.85, 0.93, 1];
 
@@ -169,7 +172,8 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       setFont(fs);
       o.fillStyle = '#000';
       const left = site.heroAlign === 'center' ? Math.max(pad, Math.round((w - o.measureText(text).width) / 2)) : pad;
-      o.fillText(text, left, Math.round(fs * 1.1));
+      o.setTransform(1, 0, 0, SQUASH, 0, 0);
+      o.fillText(text, left, Math.round((fs * 1.1) / SQUASH));
       const img = o.getImageData(0, 0, w, tmpH).data;
       const pts: number[] = [];
       let minY = 1e9;
@@ -199,7 +203,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
       W = w;
       H = h;
-      r = step * 0.36;
+      r = step * 0.3;
       tb = { x0: minX - step / 2, x1: maxX + step / 2, y0: pad, y1: pad + maxY - minY + step };
       const scatter = intro && !reducedMotion() && site.scrollReveal;
       dots = [];
@@ -325,7 +329,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       className='relative -mx-5 -my-6 cursor-crosshair touch-pan-y'>
       <canvas
         ref={canvasRef}
-        className='block h-[160px] w-full'
+        className='block h-[136px] w-full'
       />
     </div>
   );
