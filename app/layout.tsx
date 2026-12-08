@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Instrument_Serif, JetBrains_Mono, Mona_Sans } from 'next/font/google';
 import { profile, socials } from '@/content/portfolio';
 import { site } from '@/lib/config';
 import { themeColor, themeInitScript, themeStyleSheet } from '@/lib/theme/palette';
@@ -7,8 +7,8 @@ import { ThemeProvider } from '@/lib/theme/provider';
 import { isExternal } from '@/lib/utils';
 import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
-const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-geist-mono', display: 'swap' });
+const sans = Mona_Sans({ subsets: ['latin'], variable: '--font-mona-sans', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'swap' });
 const serif = Instrument_Serif({
   subsets: ['latin'],
   weight: '400',
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang='en'
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${serif.variable}`}>
+      className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeStyleSheet() }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
