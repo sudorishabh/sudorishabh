@@ -160,7 +160,7 @@ export function DotMatrix({ readRef }: { readRef: RefObject<HTMLParagraphElement
       if (!o) return;
       const setFont = (fs: number) => {
         o.font = `600 ${fs}px ${family}`;
-        (o as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(-fs * 0.045).toFixed(1)}px`;
+        (o as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(fs * 0.01).toFixed(1)}px`;
       };
       setFont(100);
       // Always fitted to the full width of the row.

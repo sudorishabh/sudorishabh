@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, JetBrains_Mono, Mona_Sans } from 'next/font/google';
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { profile, socials } from '@/content/portfolio';
 import { site } from '@/lib/config';
 import { themeColor, themeInitScript, themeStyleSheet } from '@/lib/theme/palette';
@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/lib/theme/provider';
 import { isExternal } from '@/lib/utils';
 import './globals.css';
 
-const sans = Mona_Sans({ subsets: ['latin'], variable: '--font-mona-sans', display: 'swap' });
+const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'swap' });
 const serif = Instrument_Serif({
   subsets: ['latin'],
